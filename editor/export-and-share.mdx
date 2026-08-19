@@ -1,0 +1,116 @@
+---
+title: "Export and Share Topology Diagrams"
+sidebarTitle: "Export & Share"
+description: "Export Topology Dojo diagrams as SVG, PNG, PDF, Flipbook HTML, or draw.io XML. Publish public share links and manage them from the Share dialog."
+---
+
+Topology Dojo provides a complete export suite and a one-click share link for publishing snapshots publicly. Whether you need a crisp vector for a slide deck, a self-contained presentation, a hand-off to draw.io users, or a public URL you can drop into a ticket, every path is available from the top toolbar.
+
+## Saving Your Work
+
+Browser edits autosave to browser localStorage after a short debounce. The status area in the editor shows one of three states:
+
+| Indicator | Meaning |
+|---|---|
+| **✓ saved** | Your normal browser-local draft is saved. |
+| **✓ saved · shared copy** | You are viewing an opened public snapshot; it is saving to a separate slot. |
+| **⚠ not saved — download JSON** | Browser storage is full or unavailable. |
+
+Use the file controls in the toolbar to manage documents:
+
+- **new** — creates a blank one-page document after confirmation.
+- **download** — saves the full document as a portable JSON file.
+- **open** — loads a Topology Dojo or recognized legacy JSON file.
+
+<Warning>
+If the **⚠ not saved — download JSON** indicator appears, click it immediately to download your JSON backup. Do not refresh the tab until you have confirmed the file is saved. Free browser storage or adjust the browser's storage policy, then make another edit and verify that **✓ saved** appears.
+</Warning>
+
+## SVG Export
+
+Click the **svg** button in the toolbar to download the current frame as a standalone vector SVG file. The export includes the current layer presentation, frame emphasis, legend, and caption exactly as they appear on the canvas. The **Calm Canvas** setting affects how animated elements (such as flow particles and glow) are presented in the exported SVG.
+
+## PNG Export
+
+Click the **png** button to download the current frame as a 2× static raster image. PNG export runs entirely in the browser — there is no server-side or MCP PNG tool. If PNG export fails, use **svg** as a lossless fallback.
+
+## PDF Export
+
+Open the **⤓ export…** menu in the toolbar and choose one of:
+
+- **PDF — current frame** — exports only the active page.
+- **PDF — all frames** — exports a multi-page PDF with one page per diagram frame, each sized to its canvas.
+
+PDF export rasterizes at 2× through the same pipeline as PNG, so the output always matches the canvas exactly.
+
+## Clipboard and Selection Exports
+
+The **⤓ export…** menu also provides cropped and clipboard options:
+
+- **Copy PNG to clipboard** — copies a raster of the current frame to your clipboard. Also available via right-click on the canvas (**Copy frame as image**) or on a selection (**Copy as image**).
+- **SVG — selection only** — exports a cropped vector of just the selected nodes and the links between them.
+- **PNG — selection only** — exports a cropped 2× raster of the selection.
+
+## Flipbook HTML
+
+Choose **⤓ export… → Flipbook HTML** to create a fully self-contained HTML file presenting all pages of your diagram. The file includes:
+
+- per-page hold timing and cut/fade transition behavior;
+- looped autoplay with play/pause control;
+- manual page navigation.
+
+The Flipbook HTML export uses the same generator as the MCP `export_flipbook` tool. Share the `.html` file with anyone — no Topology Dojo account or internet connection is required to view it.
+
+## draw.io XML
+
+Choose **⤓ export… → draw.io XML** to download a `.drawio` file compatible with draw.io, diagrams.net, and Confluence's diagram editor. Each diagram frame becomes one draw.io page.
+
+This is a **one-way, deliberately lossy interchange**. The following survive the export:
+
+- Geometry, labels, waypoints, zones, colors, and embedded images.
+
+The following do **not** survive:
+
+- Flow paths, policy markers, layers, and playback settings.
+
+Use draw.io XML when handing off to users who need to edit in draw.io. For all other sharing purposes, use a native Topology Dojo format.
+
+## Import Formats
+
+The **open** dialog accepts more than just Topology Dojo JSON. You can also open:
+
+- **Mermaid flowcharts** — files with a `.mmd` extension, or any text starting with `flowchart …` or `graph …`. Shape brackets map to the closest node vocabulary (`[(x)]` becomes a database, `{x}` a diamond, and so on), edges with labels are preserved, and `subgraph … end` blocks become zones. Unsupported syntax is skipped, with warnings shown in the confirmation summary before loading.
+- **CSV data** — either a structured file with `[nodes]` / `[links]` section headers (supporting columns such as `id`, `label`, `type`, `zone`, `x`, `y`, `meta.*`, `from`, `to`, `vlan`, and more) or a bare `from,to` edge list where each endpoint becomes a host node. Unknown types fall back to host/line with line-numbered warnings.
+
+Warnings are shown in a confirmation summary before the document loads, so you can review what was skipped or approximated.
+
+## Public Share Links <span style={{fontSize: '0.8em', fontWeight: 'normal'}}>(hosted deployments only)</span>
+
+On a hosted deployment, click the **share** button in the top toolbar (requires sign-in) to open the Share dialog. From here you can:
+
+- **Publish** the current document as a public snapshot.
+- **Copy** the fresh share link.
+- **View all your live links** — each entry shows the link with a **copy** button and a **revoke** button.
+
+Each published link:
+
+- is **public** — anyone with the URL can view the snapshot, no sign-in required;
+- **expires 30 days** after publication;
+- represents the document **at publish time**, not a live workspace — publish again after changes to create a new snapshot (this creates a different URL and does not renew the old one);
+- can be **revoked** from the Share dialog, via the **unpublish link** action on the shared view's banner, or with the MCP `unpublish_topology` tool.
+
+<Warning>
+Share links are **public**. Do not publish internal addresses, credentials, sensitive metadata, or policy details unless they are approved for public access for that retention period. Revoking a link removes the snapshot from Topology Dojo, but edge caches may continue to serve it for up to about one minute.
+</Warning>
+
+## When a Recipient Opens a Share Link
+
+A banner at the top of the shared view reads:
+
+> **Viewing a shared copy — your own document is untouched.**
+
+The recipient's edits autosave to a separate browser slot and do not affect their normal local draft. They have three options:
+
+- **Keep this copy** — replaces their normal browser-local draft after confirmation.
+- **Back to my document** — returns to their prior local draft and discards the shared copy from the canvas.
+- **Download** — saves the shared copy as a JSON file, letting them keep both versions.

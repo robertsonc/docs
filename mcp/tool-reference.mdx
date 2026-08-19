@@ -1,0 +1,81 @@
+---
+title: "Topology Dojo MCP Tool Reference"
+sidebarTitle: "Tool Reference"
+description: "Complete reference for all Topology Dojo MCP tools: discovery, document management, content authoring, layout, output, workspace, and preference tools."
+---
+
+Topology Dojo's MCP server exposes up to 55 tools. The exact set available depends on which features are enabled on the deployment and whether the server is running locally (stdio) or on the hosted endpoint.
+
+## Discovery Tools
+
+| Tool | Purpose |
+|------|---------|
+| `describe_capabilities` | Discover node, link, and annotation types and their fields. Pass `detail:"full"` for editable fields, or narrow with `types:[…]` or `query:"…"`. |
+| `layout_guidelines` | Returns quantitative layout rules (grid step, minimum node gap, edge margin, zone padding) and prose guidance. |
+| `list_templates` | Lists available starter templates. |
+
+## Document Management
+
+| Tool | Purpose |
+|------|---------|
+| `create_topology` | Create a new document with one empty page. Returns an `id`. |
+| `list_topologies` | List held documents. |
+| `get_topology` | Retrieve a document. Pass `summary:true` for compact counts, or `pageIndex` for a single page. |
+| `delete_topology` | Delete a document. |
+| `create_from_template` | Instantiate a starter template as a new document. |
+| `import_topology` | Load from document JSON, legacy Topology Studio save, Mermaid flowchart, or CSV data. `format` auto-detects. |
+| `set_document_title` | Rename a document. |
+
+## Content Authoring
+
+| Tool | Purpose |
+|------|---------|
+| `add_page` | Append a new page/frame. |
+| `set_page_properties` | Edit an existing page's name or viewBox. |
+| `add_node` | Add a node to a page. Defaults to most recently added page; pass `pageIndex` for another. |
+| `add_link` | Add a link between two nodes or anchors. |
+| `add_anchor` | Add a free-floating link endpoint. |
+| `add_zone` | Add a zone grouping nodes. |
+| `add_flow_path` | Add an ordered flow path through nodes/anchors. |
+| `add_policy_marker` | Attach a policy marker to a node. |
+| `edit_topology` | **Batch:** many authoring operations in one atomic, ordered call. Preferred for building diagrams. Max 200 ops per private-draft batch. |
+| `update_element` | Patch any element in place. |
+| `remove_element` | Remove an element with dependent cleanup. |
+| `upsert_by_source` | Converge an element onto external data by source identity (re-import without duplicating). |
+| `define_layer` | Declare a document layer (underlay / overlay / policy / service). |
+| `define_node_type` | Add a custom node type. |
+| `set_node_metadata` | Attach key/value metadata to a node (serial, version, hostname, site, etc.). |
+| `set_legend` | Toggle and position the auto-generated symbol legend. |
+| `set_palette` | Apply a brand palette (hex value; `clear` resets to default). |
+
+## Layout, Validation, and Render
+
+| Tool | Purpose |
+|------|---------|
+| `validate_topology` | Semantic and layout checks (overlaps, crowding, off-page, dangling refs). |
+| `tidy_topology` | Auto-arrange: grid-snap + de-overlap + keep in bounds. |
+| `balance_topology` | Tidy then align rows/columns + center. |
+| `layout_topology` | Arrange from scratch: hierarchical, grid, circular, or force-directed. |
+| `inspect_render` | Compact visual-quality report (crop, label legibility, link routing, density). Returns severity-tagged findings. |
+| `render_svg` | Render a page to a standalone SVG string. Pass `visibleLayers` to filter layers. Defaults to page 0. Max 2 MiB. |
+| `export_flipbook` | Self-playing HTML of all pages on their durations. Max 6 MiB. |
+
+## Share Links (Hosted Only)
+
+| Tool | Purpose |
+|------|---------|
+| `share_topology` | Publish a public snapshot. Returns a `/v/<id>` URL valid for 30 days. Rate limited: 8 per 300s. |
+| `list_shares` | List the owner's live published share links, newest first. |
+| `unpublish_topology` | Revoke a public share by its 12-character share ID. Deletes the KV snapshot. |
+
+## Authoring Preferences (Hosted, Profiles-Enabled Only)
+
+| Tool | Purpose |
+|------|---------|
+| `get_authoring_guidance` | Returns at most 5 confirmed owner preferences + product guidance. Pass `profileRevision` / `guidanceRevision` to get `notModified` when unchanged. |
+| `list_authoring_preferences` | Compact summaries of the owner's learned preferences. |
+| `explain_authoring_preference` | Full detail for one rule: scope, trigger, rationale, confidence, evidence counts. Read-only. |
+
+<Note>
+  Authoring preference tools are read-only from MCP. Confirming, scoping, pausing, or deleting rules is a browser-owner action in the Authoring Preferences panel.
+</Note>

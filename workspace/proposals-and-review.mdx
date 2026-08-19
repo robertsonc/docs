@@ -1,0 +1,74 @@
+---
+title: "Review and Accept Agent Proposals in Agent Workspace"
+sidebarTitle: "Proposals & Review"
+description: "Review AI agent proposals with before/after previews, accept all or a selective subset, or reject them — all within Topology Dojo's Agent Workspace."
+---
+
+When an AI agent is set to **Suggest only** (the default), every change it proposes arrives as a named proposal for you to review. You can preview before/after renders, accept all or a coherent subset of operations, or reject the proposal entirely. Nothing the agent proposes modifies your diagram until you explicitly accept it.
+
+## What a Proposal Contains
+
+Each proposal submitted by an agent includes:
+
+- **Title** — a short name describing the intent of the change.
+- **Rationale** — the agent's explanation of why the change is being made (when supplied).
+- **Base revision** — the workspace revision the agent was working from when the proposal was created.
+- **Operation count** — the number of discrete changes bundled in the proposal.
+- **Operation descriptions** — a human-readable summary of each individual operation (add node, update link, remove zone, etc.).
+
+## Reviewing a Proposal
+
+<Steps>
+  <Step title="Open Agent Workspace from the toolbar">
+    Select the **Agent Workspace** chip. If proposals are waiting, the chip will have a badge count to draw your attention.
+  </Step>
+  <Step title="Find the pending proposal and choose Preview">
+    Under **Proposals** in the panel, locate the proposal you want to review. Choose **Preview** to open the review interface.
+  </Step>
+  <Step title="Inspect the before/after views">
+    The preview renders affected pages side by side — before and after the proposed changes. Added, removed, and modified **nodes**, **links**, **anchors**, **zones**, **flow paths**, **markers**, and **page geometry** are all represented.
+  </Step>
+  <Step title="Locate individual changes">
+    Choose an operation description from the list to locate and highlight that specific change within the preview. This is useful for understanding large proposals one change at a time.
+  </Step>
+  <Step title="Select the operations you want">
+    Each operation has a checkbox. By default all are selected. Deselect any operations you do not want to accept. To accept nothing, choose **Reject** instead.
+  </Step>
+  <Step title="Accept or reject">
+    Choose one of three actions:
+    - **Accept all** — commit every operation in the proposal as a new revision.
+    - **Accept selected** — commit only the checked operations (see Selective Acceptance below).
+    - **Reject** — decline the proposal entirely. The agent can revise and resubmit.
+  </Step>
+</Steps>
+
+## Selective Acceptance
+
+You can accept a **coherent subset** of operations from a proposal rather than taking all or nothing. This is useful when a proposal mixes changes you want with changes you are not ready to apply.
+
+A subset is coherent when the selected operations do not depend on unselected operations. For example:
+- Accepting a node update is fine without also accepting an unrelated link addition.
+- Accepting a link creation **without** accepting the node creation that link depends on is **incoherent** — the system will report an error and ask you to include the missing dependency or choose a different subset.
+
+If the system reports an incoherence error, review the error message, select the dependent operations together, or accept/reject the full proposal instead.
+
+<Note>
+Selective acceptance creates a new forward revision containing only the accepted operations. It does not rewrite past history. If remaining operations are still relevant, the agent can resubmit them in a follow-up proposal.
+</Note>
+
+## After Acceptance
+
+When you accept a proposal (fully or partially):
+
+- The accepted operations become a **new revision** in the timeline, attributed to the proposal and the accepting browser session.
+- The revision is visible in the **Timeline** section of the workspace panel.
+- If you accepted only a subset, the remaining unaccepted operations stay attached to the original proposal — the agent can see which operations were not accepted and respond accordingly.
+
+## Proposal Limits
+
+Topology Dojo enforces the following limits to keep the proposals list manageable:
+
+- **20 unresolved proposals** at one time per workspace — new proposals from agents are blocked until you review and resolve existing ones.
+- **50 proposals retained total** — once the workspace reaches 50, the oldest resolved (accepted or rejected) proposals are pruned to make room for new ones.
+
+If an agent reports that it cannot submit a proposal, open Agent Workspace and review or reject the oldest pending proposals to free up capacity.

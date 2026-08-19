@@ -1,0 +1,47 @@
+---
+title: "Data Storage, Backup, and Recovery in Topology Dojo"
+sidebarTitle: "Data & Recovery"
+description: "Understand where Topology Dojo stores your data, how to back up diagrams, and how to recover from workspace conflicts and offline editing states."
+---
+
+Topology Dojo stores data in several places depending on how you work. Understanding the storage model helps you avoid data loss and recover when something goes wrong.
+
+## Data Storage Summary
+
+| Data | Where | Who can access | Retention |
+|---|---|---|---|
+| Normal browser draft | Browser localStorage | Current browser profile | Autosaves; subject to browser storage policy |
+| Downloaded JSON | Your file system | Anyone with the file | Under your control |
+| Local MCP private draft | MCP process memory | Connected MCP client only | Until process ends; export JSON before stopping |
+| Hosted MCP private draft | Per-user server registry | Authenticated owner | No automatic expiry documented |
+| Canonical Agent Workspace | Hosted Durable Object | Owner + authorized MCP tools | Revisioned; 12 checkpoints; 500 change records |
+| Public share snapshot | Hosted KV + /v/\<id\> URL | Anyone with the URL | 30 days; revoking deletes the snapshot |
+| SVG/PNG/PDF/Flipbook export | Downloaded file | Anyone with the file | Outside Topology Dojo after export |
+
+## Best Practices for Backup
+
+1. **Download JSON frequently** using the **download file** action. This is the most portable backup and works in every editing surface.
+2. **Hand off to a workspace** for server-backed revision history, named checkpoints, and protection against browser storage loss.
+3. **Export before clearing browser site data.** Browser localStorage is erased when you clear site data; a JSON download or workspace handoff is the only way to preserve in-progress work.
+4. **For local MCP sessions, always export JSON before stopping the process.** Local private drafts live only in process memory and are gone when the server stops.
+
+## Recovering from a Workspace Conflict
+
+When the workspace shows a conflict, open the chip and read the error before choosing a side. Download JSON first if there is any doubt about which version to keep. Then choose one of the following:
+
+- **Sync local copy** — treats the current browser document as the intended work and attempts a fresh semantic sync with the server.
+- **Reload server** — discards unsynced browser edits after confirmation and loads the canonical workspace version.
+
+Same-field edits and delete/edit conflicts require an explicit decision; the system does not silently choose a winner for those cases.
+
+## Recovering While Offline
+
+Pending operations are cached in IndexedDB and retry automatically after reconnection. While offline, the workspace chip may show a pending operation count. If the pending count does not clear after reconnecting, open **Agent Workspace** and choose **Sync now**. Do not clear site data or switch devices while operations are pending, as this will discard the cached queue.
+
+## Recovering from a Conflict After a Proposal
+
+If a proposal cannot be partially accepted, the selected subset of operations is likely incoherent. Select all mutually dependent operations together and retry, or accept or reject the full proposal. If the proposal is too coarse to accept in parts, ask the agent for smaller, independent proposals.
+
+## A Workspace Tool Rejects a Legacy Topology ID
+
+This rejection is intentional. Open the private draft in the browser **Agent Workspace** list and approve migration there, or create a new canonical workspace. Agent tools do not perform owner migration automatically.

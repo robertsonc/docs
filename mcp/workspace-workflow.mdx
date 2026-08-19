@@ -1,0 +1,79 @@
+---
+title: "Agent Workspace Workflow via MCP Tools"
+sidebarTitle: "Workspace Workflow"
+description: "Use Topology Dojo's MCP workspace tools to propose changes to a browser-owned diagram, read bounded deltas, and collaborate with a human owner."
+---
+
+The workspace workflow is for documents that a human browser owner has handed off to an Agent Workspace. Instead of writing freely, agents submit named proposals that the owner reviews. This section covers the MCP tools that power this workflow.
+
+## Workspace Tools Reference
+
+| Tool | Purpose |
+|------|---------|
+| `create_workspace` | Create a canonical shared document directly (no browser hand-off required). |
+| `list_workspaces` | List canonical workspaces and legacy drafts without loading document contents. |
+| `get_workspace_manifest` | Returns compact revision/page/count/proposal/lease status. Rejects a legacy ID without migrating it. |
+| `describe_workspace_operations` | On-demand versioned operation vocabulary. Call only when `operationSchemaRevision` changes. |
+| `get_workspace_changes` | Bounded summaries or exact operations since a given revision. Default: summaries (avoid reloading full document). |
+| `get_workspace_elements` | Targeted, paginated element hydration for one page. Up to 100 elements per call. |
+| `propose_workspace_changes` | Submit a semantic change set for browser-owner review. This is the default write path. |
+| `apply_workspace_changes` | Direct semantic commit. Only valid inside a live UI-granted page lease. |
+| `create_checkpoint` | Snapshot the workspace as a named checkpoint. |
+| `list_checkpoints` | List named checkpoints (id, name, revision, page count, author). |
+
+## The Golden Workspace Loop
+
+<Steps>
+  <Step title="Find the workspace">
+    Call `list_workspaces` to find the workspace ID. (Or use `create_workspace` for a new canonical document.)
+  </Step>
+  <Step title="Read the manifest">
+    Call `get_workspace_manifest` and record the revision, page IDs/counts, proposal count, lease state, and `operationSchemaRevision`.
+  </Step>
+  <Step title="Refresh the operation vocabulary if needed">
+    If `operationSchemaRevision` changed, call `describe_workspace_operations` once and cache the vocabulary.
+  </Step>
+  <Step title="Read bounded deltas">
+    Call `get_workspace_changes` from the last observed revision — this gives bounded summaries without reloading the full document.
+  </Step>
+  <Step title="Hydrate only what you need">
+    Call `get_workspace_elements` only for the pages/elements needed by the task.
+  </Step>
+  <Step title="Load authoring guidance">
+    Call `get_authoring_guidance` when applicable.
+  </Step>
+  <Step title="Propose changes">
+    Submit a named, explained `propose_workspace_changes` batch for owner review.
+  </Step>
+  <Step title="Apply directly only under a lease">
+    Use `apply_workspace_changes` only when the browser explicitly shows a live, current-page lease.
+  </Step>
+  <Step title="Checkpoint before major changes">
+    Optionally call `create_checkpoint` before a major change.
+  </Step>
+  <Step title="Track revisions">
+    Remember the returned revision and continue with bounded deltas.
+  </Step>
+</Steps>
+
+## Workspace Limits
+
+| Limit | Value |
+|-------|-------|
+| Operations per batch | 250 ops or 524,288 serialized bytes |
+| Change records per bounded read | 50 |
+| Elements per targeted element page | 100 |
+| Max page size | ~1.8 MiB |
+| Max document metadata | ~1.8 MiB |
+| Unresolved proposals | 20 max |
+| Retained proposals | 50 max |
+| Change record history before compaction | 500 most recent |
+| Named checkpoints | 12 max |
+
+<Warning>
+  Call `apply_workspace_changes` only inside a visibly active, current-page lease granted by the browser owner. Without a lease, use `propose_workspace_changes`.
+</Warning>
+
+## Handling Conflicts
+
+The document coordinator atomically rebases disjoint field changes. Same-field edits and delete/edit overlap become explicit conflicts — the system never silently picks a winner. When a conflict is returned, read the error and decide whether to propose a corrected batch.

@@ -1,47 +1,37 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Topology Dojo"
+sidebarTitle: "Quickstart"
+description: "Sign in, create your first topology diagram, and publish a share link in under five minutes with Topology Dojo's browser editor."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+This guide walks through creating your first network topology diagram using the hosted Topology Dojo browser editor. By the end you'll have a diagram with nodes, links, and a tidy layout — and you'll know how to export or share it. The whole process takes under five minutes.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Sign in with GitHub">
+    Open your deployment's base URL in a browser. On the landing page, click **Sign in with GitHub** and complete the GitHub authorization flow. Topology Dojo requests only the `read:user` scope to identify you as the owner of your drafts and workspaces. After authorization, the editor opens and the account chip in the toolbar shows your GitHub login.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
-    ```
+  <Step title="Create a new document">
+    Click **new** in the top toolbar to start a blank one-page document, or open the **＋ template…** menu and pick a starter topology — for example, *Three-tier web app*, *SD-WAN branch*, or *ZTNA user-to-app* — to begin from a pre-built example. Starting from a template or choosing **new** replaces the active canvas, so export anything you want to keep first.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
-    ```
+  <Step title="Set the document title and page name">
+    Click on empty canvas so nothing is selected. In the **Properties** panel on the right, enter a **Title** for the document and a **Name** for the current page. These appear in exports, share links, and the Agent Workspace timeline.
+  </Step>
+  <Step title="Add nodes from the Node library">
+    Use the **Search nodes…** box in the left panel to filter by device name, type, or category — for example, type *router*, *firewall*, or *cloud*. Click any catalog entry to add that node near the center of the visible page. Repeat for each element your topology needs. You can also double-click empty canvas to open the quick-add picker: type to filter the same catalog, then press **Enter** to place the node exactly where you clicked.
+  </Step>
+  <Step title="Connect nodes with links">
+    Press **L** to activate the Link tool (or click the link icon in the toolbar). Click a source node, then click the target node to draw a link between them. Click empty canvas at any point to cancel a pending source. To draw from the canvas without switching tools, return to **Select** mode (**V**), hover a node, and drag from one of its connection dots to another node.
+  </Step>
+  <Step title="Run Tidy layout">
+    Press **T** (or click **tidy** in the toolbar) to automatically snap nodes to the grid, reduce overlaps, and keep all content within the page bounds. For a more structured row-and-column finish, press **Shift+T** to run **Balance** instead. Layout operations are fully undoable with **Ctrl/Cmd+Z**.
+  </Step>
+  <Step title="Export or share your diagram">
+    - Click **svg** or **png** in the toolbar to download the current frame as a vector or raster image.
+    - Open **⤓ export…** for additional options: PDF (current frame or all frames), flipbook HTML (all pages with playback), clipboard PNG, or selection-only crops.
+    - On a hosted deployment (after sign-in), click **Share** in the toolbar to publish a public snapshot. Copy the generated link — anyone with it can view the diagram for up to 30 days without signing in.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<Note>
+**Local development skips sign-in.** If you run `npm run dev` from the repository root and open `http://localhost:5173`, the local Vite dev server bypasses authentication and works fully offline for diagram editing, layout, validation, and SVG/PNG export. However, the **Share** button, **Agent Workspace**, authoring preferences, and account features all require the hosted deployment backed by Cloudflare Workers. Use the hosted editor for anything that needs collaboration, share links, or workspace persistence.
+</Note>

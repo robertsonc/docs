@@ -1,0 +1,42 @@
+---
+title: "Authoring Preferences: Teaching Agents Your Style"
+sidebarTitle: "Overview"
+description: "Authoring Preferences lets Topology Dojo learn your diagramming style from corrections to AI-authored diagrams and supply confirmed rules back to agents."
+---
+
+Authoring Preferences is a feature that observes patterns in how you correct AI-authored diagrams and — once you confirm a pattern — supplies it back to agents as a named rule. This makes agent-generated diagrams improve over time to match your preferences.
+
+## How It Works
+
+A learner extracts features from every agent↔human correction, builds candidate preference rules, and begins asking for your confirmation once a pattern has sufficient independent evidence. Candidates do not affect agent behavior on their own. Only rules you explicitly confirm are supplied to agents.
+
+## Accessing Authoring Preferences
+
+Click the **prefs** chip in the toolbar to open Authoring Preferences. This chip is only available when profiles are enabled by the deployment.
+
+## What You See
+
+For each candidate or confirmed rule, the panel displays:
+
+- **Directive** — the style guidance the rule encodes
+- **Rationale** — why the pattern was detected
+- **Status** — candidate, confirmed, paused, or rejected
+- **Scope** — all diagrams, a specific diagram archetype, or a specific workspace
+- **Supporting and contradicting evidence counts** — how many corrections back up or challenge the rule
+- **Review warning** — flags rules that need your attention
+- **Staleness indicator** — signals that contradicting evidence has accumulated since the last confirmation
+
+## Rule Lifecycle
+
+Rules follow a defined lifecycle:
+
+1. **Candidate** — a pattern with enough independent evidence to surface for your review
+2. **Confirmed** — a rule you have explicitly approved; agents receive it
+3. **Paused** (optional) — a confirmed rule suspended without deletion; agents do not receive it while paused
+4. **Forgotten** (optional) — the record is cleared entirely
+
+A **rejected** pattern remains rejected so it is not immediately relearned. Using **Forget** on a rejected pattern clears that record entirely, allowing the pattern to be relearned from scratch if it recurs.
+
+<Note>
+  If the **prefs** chip is not visible, authoring profiles may not be enabled on your deployment. This does not affect ordinary editing.
+</Note>

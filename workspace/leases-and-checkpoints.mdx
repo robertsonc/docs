@@ -1,0 +1,68 @@
+---
+title: "Direct-Write Leases and Named Checkpoints"
+sidebarTitle: "Leases & Checkpoints"
+description: "Grant an AI agent a ten-minute direct-write lease for one page, and use named checkpoints to snapshot and restore your workspace at key milestones."
+---
+
+Two features give you fine-grained control over agent authority in Agent Workspace: **page-scoped leases** that allow direct writes without a proposal review, and **named checkpoints** that let you snapshot and restore the document at any milestone.
+
+## Direct-Write Leases
+
+By default, agents must submit proposals — they cannot write to your workspace directly. A direct-write lease temporarily changes that for a single page, allowing the agent to apply changes immediately without going through the proposal review flow.
+
+Grant a lease only when you actively want the agent to edit the page you currently have open.
+
+**To grant a lease:**
+Choose **Grant current page · 10 min** in the workspace panel. The lease becomes active immediately.
+
+**Lease properties:**
+
+| Property | Detail |
+|---|---|
+| **Duration** | 10 minutes from the moment of granting |
+| **Scope** | The current page only — no other pages are affected |
+| **Authority model** | An authority grant, not a document-wide lock; other browser sessions can still view and edit the document |
+| **Revocation** | Choose **Revoke now** in the workspace panel to end the lease immediately at any time |
+
+<Warning>
+Grant a lease only when you are actively watching the agent work on the page you have open. The agent should use `apply_workspace_changes` **only** while the matching lease is visibly active in the panel. Changes made through `apply_workspace_changes` take effect immediately without a review step. All other pages and any expired lease fall back to proposal-only behavior automatically.
+</Warning>
+
+## Named Checkpoints
+
+Named checkpoints let you save the state of the workspace at important moments — before a major restructure, after reaching a milestone, or at any point you might want to return to. The workspace supports **up to 12 named checkpoints**.
+
+**To create a checkpoint:**
+1. Enter a descriptive name in the **Name this checkpoint…** field in the workspace panel.
+2. Choose **Save**. The checkpoint is added to the checkpoints list with its revision number and timestamp.
+
+**Actions on an existing checkpoint:**
+
+| Action | What it does |
+|---|---|
+| **Restore** | Applies the checkpoint as a new forward revision. Local browser edits are synced first. Existing history is preserved — restore does not erase anything. |
+| **Fork** | Creates a brand-new workspace initialized from this checkpoint. Useful for exploring an alternative direction without affecting the original. |
+| **Delete** | Permanently removes the checkpoint. This cannot be undone. The revisions the checkpoint pointed to remain in the timeline; only the named checkpoint itself is removed. |
+
+<Note>
+AI agents can create checkpoints and list existing ones via the `create_checkpoint` and `list_checkpoints` MCP tools. However, **Restore**, **Fork**, and **Delete** are browser-owner-only actions — agents cannot restore, fork, or delete checkpoints on your behalf.
+</Note>
+
+## Timeline
+
+The **Timeline** section of the workspace panel provides a revision-by-revision record of everything that has happened to your workspace. Revisions are listed **newest first**, and each entry shows:
+
+- **Revision number** — the sequential identifier for that revision.
+- **Actor** — who or what made the change (your browser session, a specific agent, etc.).
+- **Source** — whether the change came from a direct browser edit, an accepted proposal, a leased direct write, or a restore operation.
+- **Operation summary** — a compact description of what changed.
+- **Accepted-proposal marker** — highlights revisions that correspond to an accepted agent proposal.
+- **Checkpoint marker** — indicates revisions that have a named checkpoint attached.
+
+Older detailed revisions can be **compacted** when the workspace approaches its 500-record limit. When compaction has occurred, the panel reports the **history floor** — the oldest revision for which full detail is still available. Revisions older than the floor are summarized rather than fully enumerated.
+
+## Presence
+
+The **Presence** section shows all browser editor sessions currently connected to this workspace, along with the page each session is viewing. This gives you a real-time picture of who else might be looking at your diagram.
+
+Presence is **ephemeral**: it disappears when a session disconnects and is not stored as part of the workspace history. It is a convenience indicator, not an audit record. MCP agents do not currently open a presence socket, so they do not appear in this list.

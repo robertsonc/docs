@@ -1,0 +1,130 @@
+{
+  "projectType": "saas",
+  "projectName": "Topology Dojo",
+  "projectDescription": "A collaborative network topology diagram studio where humans and AI agents author, validate, and share diagrams through the same canvas editor and headless API.",
+  "theme": "luma",
+  "primaryColor": "#ec1c2c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "surfaces-overview"
+            ]
+          },
+          {
+            "group": "The Editor",
+            "pages": [
+              "editor/canvas-basics",
+              "editor/nodes-and-links",
+              "editor/annotations",
+              "editor/pages-and-playback",
+              "editor/export-and-share"
+            ]
+          },
+          {
+            "group": "Agent Workspace",
+            "pages": [
+              "workspace/overview",
+              "workspace/handoff-and-setup",
+              "workspace/proposals-and-review",
+              "workspace/leases-and-checkpoints"
+            ]
+          },
+          {
+            "group": "Authoring Preferences",
+            "pages": [
+              "preferences/overview",
+              "preferences/managing-rules"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/common-issues",
+              "troubleshooting/data-and-recovery"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "MCP & API",
+        "groups": [
+          {
+            "group": "MCP Overview",
+            "pages": [
+              "mcp/introduction",
+              "mcp/local-setup",
+              "mcp/hosted-setup"
+            ]
+          },
+          {
+            "group": "Authoring Tools",
+            "pages": [
+              "mcp/private-draft-workflow",
+              "mcp/tool-reference",
+              "mcp/layout-and-validation"
+            ]
+          },
+          {
+            "group": "Workspace Tools",
+            "pages": [
+              "mcp/workspace-workflow",
+              "mcp/live-fabric-tools"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Canvas editor with smart alignment guides, waypoint editing, and multi-page flipbook playback",
+    "Headless authoring API — every diagram field reachable by code, not just the GUI",
+    "MCP server (stdio + Cloudflare-hosted) exposing 55 tools for AI agent authoring",
+    "Agent Workspace: revisioned collaboration with proposal review, selective acceptance, and page-scoped leases",
+    "Adaptive Authoring Preferences: agent learns from human corrections with owner-confirmed rules",
+    "Starter templates, Node Designer for custom node types, and reusable stencils",
+    "Full export suite: SVG, PNG, PDF, self-playing Flipbook HTML, draw.io XML",
+    "Public share links (30-day snapshots), list, and revocation",
+    "Optional live EdgeConnect SD-WAN fabric integration via MCP",
+    "Validation + auto-layout (tidy/balance/arrange) with layout guidelines for AI"
+  ],
+  "publicApiSurface": [
+    "describe_capabilities",
+    "create_topology",
+    "list_templates / create_from_template",
+    "list_topologies / get_topology / delete_topology",
+    "import_topology",
+    "set_document_title",
+    "add_page / set_page_properties",
+    "add_node / add_link / add_anchor",
+    "add_zone / add_flow_path / add_policy_marker",
+    "edit_topology (batch operations)",
+    "update_element / remove_element / upsert_by_source",
+    "define_layer / define_node_type / set_node_metadata",
+    "set_legend / set_palette",
+    "layout_guidelines",
+    "validate_topology",
+    "tidy_topology / balance_topology / layout_topology",
+    "inspect_render",
+    "render_svg",
+    "export_flipbook",
+    "share_topology / list_shares / unpublish_topology",
+    "create_workspace / list_workspaces",
+    "get_workspace_manifest / describe_workspace_operations",
+    "get_workspace_changes / get_workspace_elements",
+    "propose_workspace_changes / apply_workspace_changes",
+    "create_checkpoint / list_checkpoints",
+    "get_authoring_guidance / list_authoring_preferences / explain_authoring_preference",
+    "describe_data_source / list_appliances / list_tunnels (live-data)",
+    "get_overlay_policies / list_flows / get_flow_details (live-data)",
+    "build_flow_topology (live-data)"
+  ]
+}

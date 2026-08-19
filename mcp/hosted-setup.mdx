@@ -1,0 +1,37 @@
+---
+title: "Connect to Topology Dojo's Hosted MCP Endpoint"
+sidebarTitle: "Hosted Setup"
+description: "Connect an MCP client to the Topology Dojo hosted /mcp endpoint using OAuth 2.1 with GitHub for persistent drafts, workspaces, and share links."
+---
+
+The hosted Topology Dojo MCP endpoint runs on Cloudflare at your deployment's `/mcp` URL. It uses OAuth 2.1 with GitHub sign-in — no token to paste — and provides persistent private drafts, Agent Workspace collaboration, and public share links.
+
+## Connecting Your MCP Client
+
+Configure your MCP client (e.g., Claude) with your deployment URL:
+
+```
+https://<deployment-domain>/mcp
+```
+
+Compatible clients use OAuth discovery and dynamic client registration automatically. You will be redirected through a single GitHub authorization step — no application token to copy or paste into your client configuration.
+
+## What the Hosted Endpoint Adds Over Local
+
+- **Persistent private drafts** — drafts survive after the MCP session ends and are accessible in future sessions under the same GitHub identity.
+- **Agent Workspace tools** — `create_workspace`, `propose_workspace_changes`, `apply_workspace_changes`, and related collaboration tools are available.
+- **Public share links** — `share_topology`, `list_shares`, and `unpublish_topology` publish and manage durable public snapshots.
+- **Authoring preference tools** — `get_authoring_guidance` and related tools are available when profiles are enabled by the deployment operator.
+- **Rate limits per authenticated GitHub user** — quota enforcement protects shared infrastructure from runaway agent retry loops.
+
+## Draft Identity and Privacy
+
+Hosted MCP drafts are isolated by your authenticated GitHub identity. Other users cannot access your drafts. The browser owner can open a private MCP draft in the editor or hand it off into a canonical Agent Workspace for collaborative review and editing.
+
+## Connecting the Browser and MCP
+
+Your hosted MCP session and the browser editor share the same GitHub identity. A document you create via MCP (`create_topology`) can be opened directly in the browser. A document that the browser owner hands off via **Agent Workspace** becomes available to your MCP agent through the workspace tools (`list_workspaces`, `get_workspace_manifest`, etc.).
+
+<Note>
+  Local Vite development (`npm run dev`) does not connect to the hosted MCP endpoint. Use the deployed URL — `https://<deployment-domain>/mcp` — for end-to-end hosted testing, including OAuth, persistent drafts, share links, and workspace collaboration.
+</Note>

@@ -1,0 +1,53 @@
+---
+title: "Agent Workspace: Collaborative Human-AI Diagram Editing"
+sidebarTitle: "Overview"
+description: "Agent Workspace is Topology Dojo's revisioned collaboration mode where AI agents propose changes and humans review, accept, or reject them with full version history."
+---
+
+Agent Workspace is the canonical, revisioned collaboration mode in Topology Dojo. It gives AI agents a structured way to propose changes to your diagrams while keeping you in full control. This is different from a browser-local draft, a private MCP draft, or a public share snapshot — Agent Workspace is the one place where your diagram lives as a server-backed, versioned source of truth that both you and AI agents work against together.
+
+## How It Works
+
+Agent Workspace is built around a single canonical document per workspace, stored on the server. The model is straightforward:
+
+- **One canonical document.** Every workspace holds exactly one document. Revisions accumulate on the server, so changes are always traceable.
+- **Agents are Suggest only by default.** AI agents cannot write directly to your diagram without your consent. Instead, they submit named proposals — batches of changes with titles, rationale, and operation descriptions — for you to review.
+- **You stay in control.** As the browser owner, you review every incoming proposal and choose to accept all, accept a coherent subset, or reject it entirely. Accepted proposals become new forward revisions in the timeline.
+- **Leased direct writes.** When you want an agent to work more fluidly on a specific page, you can grant it a time-limited direct-write lease for the current page only. The agent writes directly during the lease, and the lease expires automatically or can be revoked immediately.
+
+## What Makes Agent Workspace Different
+
+| Mode | Storage | Agent writes | Revision history |
+|---|---|---|---|
+| Browser local draft | Browser localStorage | Not applicable | No |
+| Private MCP draft | Server per-user registry | Direct | No |
+| Agent Workspace | Hosted Durable Object | Proposals (or leased direct) | Yes |
+| Public share | Hosted KV | Not applicable | No |
+
+## Workspace Limits
+
+Agent Workspace is designed for structured, bounded collaboration. Keep these limits in mind:
+
+- **250 operations or 524,288 bytes** per operation batch
+- **50 change records** per bounded read
+- **100 elements** per targeted element page
+- **~1.8 MiB** per single page; **~1.8 MiB** for document metadata
+- **20 unresolved proposals / 50 retained total** — oldest resolved proposals are pruned when room is needed
+- **500 most-recent change records** before compaction of older detailed history
+- **12 named checkpoints**
+- **Page-scoped 10-minute direct-write leases**
+
+<CardGroup cols={2}>
+  <Card title="Handoff & Setup" icon="arrow-up-from-bracket" href="/workspace/handoff-and-setup">
+    Promote a browser document into a shared Agent Workspace and understand the workspace panel.
+  </Card>
+  <Card title="Proposals & Review" icon="list-check" href="/workspace/proposals-and-review">
+    Review, preview, and selectively accept or reject agent proposals.
+  </Card>
+  <Card title="Leases & Checkpoints" icon="clock" href="/workspace/leases-and-checkpoints">
+    Grant direct-write leases and save named checkpoints for safe rollback points.
+  </Card>
+  <Card title="MCP Workspace Workflow" icon="robot" href="/mcp/workspace-workflow">
+    The golden agent workflow for collaborating on a shared canonical workspace.
+  </Card>
+</CardGroup>

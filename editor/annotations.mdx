@@ -1,0 +1,109 @@
+---
+title: "Zones, Flow Paths, Policy Markers, and Layers"
+sidebarTitle: "Annotations"
+description: "Use Topology Dojo's annotation layer to group nodes into zones, trace flow paths, attach policy markers, and organize elements across named layers."
+---
+
+The annotation layer adds semantic context to a topology — grouping nodes visually, tracing packet flows, marking applied policies, and organizing the diagram into named visual planes.
+
+Annotations are created from the **Annotations** section in the Properties panel:
+
+- **＋ zone** — seeds a zone from all currently selected nodes
+- **＋ flow** — seeds an ordered flow path from the selected nodes
+- **＋ marker** — attaches a policy marker to the first selected node
+
+Always select the relevant nodes before creating an annotation. A marker requires at least one selected node. A useful flow normally requires at least two ordered waypoints.
+
+---
+
+## Zones
+
+Zones visually group related nodes. To create one, select the nodes you want to group, then choose **＋ zone** in the Annotations section of Properties.
+
+**Editable zone fields:**
+
+- Label, sublabel, and description
+- Member list (node-only; anchors are not valid zone members)
+- Color, border, padding, and alignment
+- Parent zone (for nested grouping)
+- Layer and source
+
+### Chip editor
+
+Zone membership is managed with chips:
+
+| Control | Action |
+|---|---|
+| **＋ add…** | Add a node to the zone |
+| **‹** / **›** | Reorder a member chip |
+| **✕** | Remove a member from the zone |
+
+Zone actions let you **select all members** (so they move together) or **duplicate the zone with its contents**. Set the **parent zone** field to nest one zone inside another.
+
+---
+
+## Flow Paths
+
+A flow path is an ordered route through nodes or anchors. The order of selection when you choose **＋ flow** becomes the initial route order — use the chip editor to adjust afterward.
+
+**Editable flow path fields:**
+
+- Label
+- Color
+- Animation style: **dashed**, **pulse**, or **particle**
+- Speed, direction, width, and opacity
+- Layer and source
+- Optional per-hop metadata
+
+Use the chip **‹/›** controls to correct the hop order after creation.
+
+---
+
+## Policy Markers
+
+A policy marker badges a node and can optionally associate with a flow path. Select a node first, then choose **＋ marker** to attach one.
+
+**Built-in marker vocabulary:**
+
+| Category | Markers |
+|---|---|
+| Network actions | inspect, allow, deny, redirect, encrypt, decrypt, NAT, load-balance, log |
+| OS | Windows, macOS, Linux, iOS, Android, ChromeOS |
+| Agent state | agent, agentless |
+| Security services | DNS, web proxy, captive portal, WAF, CASB, DLP, IPS, sandbox, ZTNA, SSO, MFA, geo-block |
+
+**Editable marker fields:**
+
+- Label
+- Color and icon
+- Target node
+- Associated flow path
+- Alignment around the target node
+
+---
+
+## Layers
+
+Layers organize related visual planes. Supported kinds are **underlay**, **overlay**, **policy**, and **service**. The base content remains present outside declared layers.
+
+To create and manage layers:
+
+1. Make sure nothing is selected so Properties shows document-level settings.
+2. Open the **Layers** section in Properties.
+3. Choose **＋ Layer** to declare a new layer and give it a name and kind.
+4. Use the **eye control** to show or hide a layer.
+5. Use the **opacity slider** to dim a layer without hiding it entirely.
+6. **Assign** nodes, links, or annotations to a layer from their individual Properties panels.
+
+Layer visibility and opacity are document settings and affect all rendering — canvas, exports, and shared snapshots.
+
+---
+
+## Legend
+
+The legend automatically lists in-use node statuses and any other vocabulary you choose to include.
+
+1. In Properties (with nothing selected), enable **Show key**.
+2. Choose a corner position: **top-left**, **top-right**, **bottom-left**, or **bottom-right**.
+
+The generated legend travels with supported exports — SVG, PNG, PDF, flipbook HTML, and public share snapshots.

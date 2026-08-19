@@ -1,0 +1,84 @@
+---
+title: "Multi-Page Diagrams, Playback, and Present Mode"
+sidebarTitle: "Pages & Playback"
+description: "Use Topology Dojo's flipbook model to build multi-page topology sequences, add captions and emphasis, and present them full-screen."
+---
+
+Topology Dojo uses a flipbook model — each page is a complete, independent topology frame. Build multi-page sequences to tell a story, such as a failure scenario or a network migration. Each frame can carry its own caption, emphasis selection, hold duration, and transition style, giving you full control over both content and pacing.
+
+## The Pages Strip
+
+The pages strip runs along the bottom of the editor and shows the current page number and total. Use it to manage the full sequence of frames in your document:
+
+- **＋ frame** — adds a blank new page at the end of the sequence.
+- **⧉ duplicate** — deep-copies the current page so it can be edited independently without affecting the original.
+- **Double-click a page name** — renames the page in place.
+- **Drag a page chip** — reorders pages by dragging to any position in the strip.
+- **✕** — deletes the page. The only remaining page in a document cannot be deleted. If the page contains nodes, links, annotations, a caption, or emphasis, deletion asks for confirmation before proceeding. After deletion, **↩ undo delete** remains available for approximately eight seconds — only the most recently deleted page is recoverable this way.
+
+## Playback
+
+When your document has more than one page, click **▶ play** in the pages strip to start automatic playback. Playback loops continuously through the full sequence.
+
+Configure the pacing for each individual page using these per-page settings (available in Properties with nothing selected):
+
+| Setting | Description |
+|---|---|
+| **Hold (ms)** | How long the frame remains visible before the next transition begins. |
+| **Transition** | **cut** for an instant switch, or **fade** for a short visual crossfade. |
+
+Manually selecting any page stops playback. During a fade transition, the short visual effect plays out before the hold timer for the next frame starts.
+
+## Present Mode
+
+Click the **▶** button in the top toolbar to launch full-screen Present mode. Every frame renders exactly as exports do — including its caption, legend, emphasis, and fade transitions — and loops through each page at its configured hold time.
+
+Use these controls while presenting:
+
+| Key | Action |
+|---|---|
+| **← / →** | Step manually to the previous or next page. |
+| **Space** | Pause or resume autoplay. |
+| **Escape** | Exit Present mode and return to the editor. |
+
+## Captions and Emphasis
+
+With nothing selected on the canvas, the **Frame** section in the Properties panel gives you per-page annotation controls:
+
+- **Caption** — Enter a short description of what the frame shows. The caption appears at the bottom of the frame and travels with supported exports (SVG, PDF, flipbook HTML, and Present mode).
+- **Emphasis** — Check individual nodes and links to spotlight them. All other elements dim, drawing the viewer's eye to the emphasized elements. Use **Clear emphasis** to restore equal prominence to everything on the frame.
+
+You can also apply emphasis directly from the canvas: select the nodes or links you want to highlight, right-click, and choose **Emphasize on this frame**.
+
+## Starter Templates
+
+The **＋ template…** menu lets you start from one of six built-in topology templates rather than a blank page:
+
+- Three-tier web app
+- SD-WAN branch
+- ZTNA user-to-app
+- Firewall + DMZ
+- Spine-leaf fabric
+- Hub and spoke
+
+<Warning>
+Choosing a template **replaces the active canvas** after a confirmation prompt. Download the current document as JSON first if you need to keep it. A connected Agent Workspace must also be closed before replacing the document.
+</Warning>
+
+## Validation and Layout
+
+Before presenting or exporting a multi-page diagram, it's good practice to validate each frame and tidy the layout.
+
+Open the **Problems** panel to review errors and warnings across all pages. Select a problem to jump directly to its page and focus the relevant element.
+
+Layout actions are available from the toolbar and keyboard:
+
+| Action | Shortcut | What it does |
+|---|---|---|
+| **tidy** | `T` | Snaps elements to the grid, reduces overlaps, and keeps content within the page bounds. |
+| **balance** | `Shift+T` | Runs tidy, then aligns rows and columns and centers the result. |
+| **arrange…** | — | Rebuilds the page using **hierarchical**, **grid**, **circular**, or **force-directed** layout. |
+| **fit to content** | — | Resizes the page canvas around its current content. |
+| **Fit view** | `0` | Adjusts the viewport only so all content is visible — the page size is unchanged. |
+
+All layout operations are undoable. After any automatic arrangement, review important manual routes and run Problems again to confirm the result is clean.

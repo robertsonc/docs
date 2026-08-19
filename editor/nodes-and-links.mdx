@@ -1,0 +1,175 @@
+---
+title: "Adding and Connecting Nodes in Topology Dojo"
+sidebarTitle: "Nodes & Links"
+description: "Add nodes from the library, connect them with links, set properties, use stencils and custom node types in Topology Dojo's canvas editor."
+---
+
+Nodes represent network devices and services; links represent connections between them. This page covers adding, moving, connecting, and styling both.
+
+---
+
+## Add Nodes
+
+There are three ways to add nodes to the canvas:
+
+1. **Search the Node library** — type in **Search nodes…** on the left to filter by name, type, category, or known aliases (for example, "haproxy", "cctv", or "docker"). Click a catalog item to add it near the center of the visible page.
+2. **Double-click empty canvas** — opens the quick-add picker at the exact point you clicked. Type to filter the same catalog, then press Enter (or click) to place the node there.
+3. **Directional chevrons** — hover any existing node to reveal four directional chevrons beyond its connection dots:
+   - **Click a chevron** to create a same-type node one step away in that direction, already linked back and ready for its label.
+   - **Drag from a chevron** (or a connection dot) and release over empty canvas to pick any type for the new connected node at the drop point.
+
+---
+
+## Move and Position
+
+- **Drag** a node to move it freely.
+- **Arrow keys** nudge the selected node(s) by a small step; hold **Shift** for a 10× step.
+- **Grid snap** — toggle with **G**. Smart alignment and spacing guides appear during drags to help place nodes precisely.
+- **Lock** an item with **Ctrl/Cmd+L** (or via the context menu) to prevent accidental moves.
+- Use **[** and **]** for one-step stacking changes, or add Ctrl/Cmd to send an item fully to the back or front.
+
+When multiple nodes are selected, the toolbar exposes align (left, horizontal centers, right, top, vertical middles, bottom) and distribute (horizontally or vertically) actions.
+
+---
+
+## Built-in Node Types
+
+The Node library is organized into these categories:
+
+- **Network and edge devices** — EdgeConnect appliances, switches, routers, firewalls, wireless access points, clouds, hosts, and connectors
+- **Application and infrastructure** — apps, SaaS, servers, databases, identity cards, and text boxes
+- **Callout sticky note** — a tinted, folded-corner note whose text wraps at its width, with an optional dashed leader line pointing at a target element (set **Points at** in Properties)
+- **Generic IT pack** — load balancer, proxy, wireless controller, modem, DNS/web/mail servers, NAS, UPS, printer, IP camera, VoIP phone, IoT device, VM, container, Kubernetes, IDS/IPS, VPN concentrator, and user group — all searchable by common aliases
+- **Geometric shapes** — generic shapes for grouping, labeling, or decorating diagrams
+- **Image node** — opens a file picker; the picture is downscaled to a compact data URI (≤256 KB), embedded in the document, and placed sized to its aspect ratio (https image URLs can also be set directly in Properties)
+- **Cloud gateway symbols** — gateway/router symbols specific to AWS, Azure, and Google Cloud
+- **EC + Axis Connector (container)** — an EdgeConnect container variant
+
+---
+
+## Node Properties
+
+Select a node to see its properties in the right panel. Common fields include:
+
+| Property | Description |
+|---|---|
+| **Label** | Primary display name |
+| **Sublabel** | Secondary text below the label |
+| **Type** | Node type; changing type swaps the icon and type-specific controls |
+| **Color** | Fill or accent color |
+| **Opacity** | Transparency of the node |
+| **Status LED** | Operational indicator at the node's corner: OK, warning, down (with attention ring), maintenance, or unknown. Active statuses join the legend. |
+| **Label color / offset** | Customize label text color and position |
+| **Lock** | Prevents accidental moves or edits |
+| **Metadata** | Arbitrary key/value pairs — IP address, hostname, model, and so on |
+| **Link URL (href)** | Ctrl/Cmd+click follows it in the editor; SVG exports and public share views render it as a real clickable link |
+| **Tooltip** | Text shown on hover |
+
+Type-specific controls can add settings such as device variant, managed/agent state, SaaS logo, switch ports, or text-box typography, fill, border, alignment, padding, and width.
+
+---
+
+## Create Links
+
+There are two gestures for creating a link:
+
+1. **Link tool** — select **link** or press **L**, click the source node or anchor, then click the target node or anchor. Clicking empty space cancels the pending source.
+2. **Connection dot drag** — in **select** mode, hover a node and drag from one of its connection dots to another node or anchor.
+
+**Built-in link types:**
+
+- Line
+- Tunnel
+- WireGuard
+- Flow
+- Packet
+- Blocked
+- Wi-Fi
+- PoE
+- Optical
+
+---
+
+## Link Properties
+
+Select a link to edit these fields in the Properties panel:
+
+| Property | Description |
+|---|---|
+| **Type** | One of the built-in link types listed above |
+| **Labels** | Center label text |
+| **Endpoint / interface labels** | Labels at the source and target ends |
+| **VLAN** | VLAN identifier |
+| **Subnet** | Subnet annotation |
+| **Bandwidth** | Bandwidth annotation |
+| **Transport** | Transport protocol annotation |
+| **Line color** | Stroke color and opacity |
+| **Routing style** | Straight, orthogonal, or curved |
+| **Corner radius** | Rounding for orthogonal bends |
+| **Ports** | Source and target port identifiers |
+| **Animation** | Animated flow effect (style, speed, direction) |
+| **Direction** | Directionality of the link arrow(s) |
+
+Use **Swap endpoints** to reverse the endpoints and waypoint order.
+
+---
+
+## Waypoint Editing
+
+Select a link to reveal its waypoint handles and midpoint **＋** handles, then:
+
+1. **Drag an existing waypoint** to move a bend.
+2. **Drag a segment midpoint ＋ handle** to insert a new waypoint.
+3. **Double-click a waypoint** to remove that bend.
+4. Choose **Straighten (clear bends)** to remove every bend at once.
+
+The link's center label and endpoint/interface labels can be dragged independently. Alignment guides appear while moving labels.
+
+---
+
+## Select, Copy, and Format
+
+| Action | How |
+|---|---|
+| Select one element | Click it |
+| Add to / remove from selection | Shift-click |
+| Marquee select | Drag on empty canvas in select mode |
+| Select all | Ctrl/Cmd+A |
+| Copy / Cut / Paste | Ctrl/Cmd+C / X / V |
+| Duplicate | Ctrl/Cmd+D |
+| Copy format (appearance only) | Ctrl/Cmd+Alt+C |
+| Paste format onto selection | Ctrl/Cmd+Alt+V |
+| Delete | Delete or Backspace |
+
+Format painting copies visual fields only — not element identity, endpoints, waypoints, or labels. The Properties panel also shows **copy** and **paste** buttons in its **Format** row for the same operation.
+
+---
+
+## Custom Nodes and Stencils
+
+Beyond the built-in library, you can define your own node types and save reusable groups as stencils.
+
+### Node Designer
+
+Choose **＋ design node** at the bottom of the unfiltered Node library to open the Node Designer. It provides a live preview and lets you configure:
+
+- Type name and base shape/icon
+- Fill, stroke, size, stroke width, and corner settings
+- Glow, highlight, inner ring, antenna, and pattern options
+- LEDs, badge, and ports
+
+Save the definition to add it to the current document's Node library. Use the pencil control beside a custom type to edit it later — existing nodes of that type refresh when the definition changes.
+
+### Stencils
+
+A stencil is a reusable group of selected nodes and the links internal to that selection.
+
+1. Select one or more nodes.
+2. Choose **＋ save stencil** in the Node library (or **Save as stencil…** in the right-click context menu).
+3. Name the stencil.
+4. Click its thumbnail under **Stencils** to stamp a fresh copy centered on the current page. Stamped nodes and links receive fresh identifiers.
+5. Use the stencil **✕** to remove the saved definition.
+
+<Note>
+Custom node definitions and stencils are saved in the document JSON and travel with exports, workspace hand-offs, and shared snapshots. They belong to the document, not to a global account library.
+</Note>

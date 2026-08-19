@@ -1,0 +1,42 @@
+---
+title: "Managing and Scoping Your Authoring Preference Rules"
+sidebarTitle: "Managing Rules"
+description: "Confirm, scope, pause, reject, or forget Authoring Preference rules in Topology Dojo to control which style guidance is shared with AI agents."
+---
+
+Once Topology Dojo surfaces a candidate preference, you decide whether to confirm it, scope it to a specific context, pause it, or remove it entirely. You are always in control — agents can only read confirmed rules, never modify them.
+
+## Available Actions
+
+Each candidate or confirmed rule exposes the following actions:
+
+- **Make this a preference… / Re-confirm…** — promotes the candidate to a confirmed rule that agents receive. Use **Re-confirm** to renew a rule after reviewing updated evidence.
+
+- **Scope** — controls which sessions receive the rule. Choose from:
+  - **All my diagrams** — the rule applies across every agent session you run
+  - **A specific diagram archetype** — limits the rule to a recognized category of diagram (for example, SD-WAN or ZTNA diagrams)
+  - **A specific workspace** — restricts the rule to a single named workspace
+
+- **Don't learn this** — rejects the pattern so it will not be re-surfaced. The rejection is remembered; Topology Dojo will not ask about this pattern again unless you **Forget** the record.
+
+- **Pause / Resume** — suspends a confirmed rule without deleting it. Agents do not receive a paused rule, but you can resume it at any time without re-confirming.
+
+- **Forget** — removes the record entirely. After forgetting, a rejected pattern can be relearned if the same correction pattern recurs.
+
+## What Agents Receive
+
+When an agent calls for authoring guidance, it receives only:
+
+- Rules that are **confirmed** and **not paused**
+- Rules whose scope matches the current task archetype and workspace
+- At most **5 rules**, subject to a hard token budget
+
+Agents can retrieve and explain confirmed guidance, but they **cannot** confirm, modify, broaden, restore, or delete owner preferences.
+
+## Stale Rules
+
+A rule becomes stale when contradicting evidence accumulates since its last confirmation. The Authoring Preferences panel flags stale rules for re-review. Re-confirm the rule to renew it if it still reflects your intent, or reject it if your preferences have changed.
+
+<Tip>
+  Narrow the scope of a rule to a specific workspace if the preference applies only to one type of diagram. This prevents the rule from affecting unrelated agent sessions where the guidance may not make sense.
+</Tip>

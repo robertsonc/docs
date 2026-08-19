@@ -1,0 +1,81 @@
+---
+title: "Hand Off a Document to Agent Workspace"
+sidebarTitle: "Handoff & Setup"
+description: "Promote a browser document into a shared Agent Workspace so AI agents can propose changes to your canonical topology diagram."
+---
+
+Before an AI agent can collaborate on your diagram through the workspace, you need to hand it off — promoting the browser-local document into a server-backed canonical workspace. Until you do this, your diagram lives only in your browser and agents have no shared surface to work against.
+
+## How to Hand Off
+
+<Steps>
+  <Step title="Sign in to the hosted browser editor">
+    Open the deployment URL and complete GitHub sign-in. Agent Workspace requires an authenticated hosted session — it is not available in the local Vite development editor.
+  </Step>
+  <Step title="Open Agent Workspace from the toolbar">
+    Select the **Agent Workspace** chip in the top toolbar. The workspace panel opens on the right side of the editor.
+  </Step>
+  <Step title="Choose Hand off current document">
+    In the workspace panel, select **Hand off current document**. This promotes your browser-local draft into a new server-backed canonical workspace.
+  </Step>
+  <Step title="Review the workspace panel">
+    Once handoff completes, the panel shows the workspace ID, current revision, and active **Suggest only** policy. Your document is now canonical and ready for agent collaboration.
+  </Step>
+</Steps>
+
+## Opening an Existing Workspace
+
+If you have already handed off a document or want to continue working on a previously created workspace, choose **open** beside it in the workspace list. The list shows your **20 most recent** workspaces.
+
+## The Workspace Panel
+
+When a workspace is active, the panel displays everything you need to understand and manage the collaboration session:
+
+| Panel element | What it shows |
+|---|---|
+| **Workspace ID + copy** | The unique identifier for this workspace, with a one-click copy action for sharing with agents. |
+| **Current revision** | The latest accepted revision number on the server. |
+| **Suggest only** indicator | Confirms that agents are in proposal-only mode (the default). |
+| **Status / errors / offline state / pending count** | Real-time connection health, any error messages, offline indicator, and the count of operations waiting to be acknowledged. |
+| **Sync now** | Bidirectional sync — see below. |
+| **Reload server** | Discard-local path — see below. |
+| **Close workspace** | Disconnects this browser from the workspace without deleting anything. |
+| **Live presence** | Other browser editor sessions currently connected to this workspace and the page each is viewing. |
+| **Lease control** | Grant or revoke a direct-write lease for the current page. |
+| **Proposals** | Pending and recently resolved agent proposals, each with preview and accept/reject actions. |
+| **Checkpoints** | Named snapshots you have saved, with restore, fork, and delete actions. |
+| **Timeline** | Revision history, newest first. |
+
+## Sync Now vs. Reload Server
+
+These two buttons serve opposite purposes — choose carefully:
+
+- **Sync now** is **bidirectional**. It pushes any unsynced browser edits to the server, and when the server is ahead and your browser has no local changes, it pulls the canonical snapshot down to your canvas. This is the normal operation for staying current — it includes direct leased agent edits made via `apply_workspace_changes`.
+
+- **Reload server** is the **discard-local path**. After a confirmation prompt, it replaces your canvas with the canonical workspace version, discarding any unsynced browser edits. Use this when you want to abandon local changes and adopt what is on the server.
+
+<Warning>
+Download your document as JSON before choosing **Reload server** if there is any chance you need the local version. Reloading cannot be undone.
+</Warning>
+
+## Offline Editing
+
+Agent Workspace is designed to handle temporary disconnection gracefully:
+
+- While offline, edits remain in your local document as normal.
+- The toolbar chip may show **agent · offline · N pending** to indicate queued work.
+- Pending operations are cached in IndexedDB and retry automatically after reconnection.
+- Replay is idempotent — the same operation applied twice produces the correct result, not a duplicate change.
+
+<Warning>
+Do not clear browser site data while work is pending. Your unacknowledged operation batch is stored in IndexedDB — clearing it discards those changes. Download your document as JSON as an additional backup before clearing site data or switching devices.
+</Warning>
+
+## Migrating a Legacy Draft
+
+If you have an older hosted MCP private draft, it appears in the workspace list marked **legacy · migrates on open**. Migration is an **explicit browser-owner action** — it does not happen automatically when an agent accesses the workspace.
+
+After migration:
+- The original legacy snapshot is retained as rollback material.
+- Agent workspace tools that receive a legacy ID reject it with guidance rather than silently migrating; the browser-owner migration is the correct path.
+- Stale legacy mutations against the old ID are refused after migration.

@@ -1,0 +1,32 @@
+---
+title: "Choosing the Right Surface in Topology Dojo"
+sidebarTitle: "Surfaces"
+description: "Topology Dojo offers five distinct surfaces. Learn which one fits your use case — browser editor, local dev, shared viewer, or MCP agent."
+---
+
+Topology Dojo has multiple surfaces designed for different audiences and workflows. Picking the right one depends on whether you want to draw interactively, review a shared diagram, automate generation with an AI agent, or develop and test locally. Each surface has distinct capabilities, authentication requirements, and data storage behavior.
+
+## Surface comparison
+
+| Surface | Audience | Best for | Notes |
+|---|---|---|---|
+| **Hosted browser editor** | Diagram authors | Interactive drawing, annotation, layout, export, and Agent Workspace ownership | Requires GitHub sign-in. Browser drafts autosave locally until handed off to a workspace. Includes Share, Agent Workspace, and authoring preferences. |
+| **Local browser editor (`npm run dev`)** | Authors and developers | Local editing and development without a cloud account | Runs through Vite. No authentication, no hosted Worker. Share, Agent Workspace, profile, and admin surfaces are not available. |
+| **Public share viewer (`/v/<id>`)** | Link recipients | Reviewing or adapting an agent- or author-published snapshot | No sign-in required. The link is public. Edits open in a separate browser-local copy and do not affect the publisher's document. Snapshots expire after 30 days. |
+| **Local MCP server (stdio)** | Agent operators | Local or development-time agent authoring via `npm run mcp` | Draft state is held in process memory and is lost when the process stops. Cannot publish hosted share links. Export JSON before stopping. |
+| **Hosted MCP endpoint (`/mcp`)** | Agent operators | Durable private drafts, snapshot publishing, and authenticated agent tools | Uses OAuth 2.1 with GitHub at the `/mcp` endpoint. Drafts are isolated by authenticated GitHub identity. Supports `share_topology` for public links. |
+
+<Note>
+The **hosted editor** requires GitHub sign-in (`read:user` scope) to access document ownership, workspaces, share, and account features. The **local Vite dev server** (`npm run dev`) bypasses authentication entirely — it is intended for local editing and development, not as a substitute for the hosted deployment's collaboration and sharing capabilities.
+</Note>
+
+## Data storage summary
+
+Where your diagram data lives depends on which surface you use:
+
+- **Hosted browser editor — normal draft:** Saved to `localStorage` in your current browser profile after every edit. Stays local across refresh and sign-out. Not cloud-synced until you hand the document off to an Agent Workspace. Download JSON as a portable backup.
+- **Hosted browser editor — Agent Workspace:** Stored in a per-document Durable Object on Cloudflare (server-backed). Revisioned and recoverable. The browser also caches the last confirmed baseline in IndexedDB for offline resilience.
+- **Local browser editor (`npm run dev`):** Same `localStorage` autosave as the hosted editor, but with no server backend. Workspace, share, and account data are unavailable.
+- **Public share viewer (`/v/<id>`):** The shared snapshot is read from hosted KV storage. Recipient edits autosave to a separate `localStorage` slot in the recipient's browser and do not overwrite the original.
+- **Local MCP server (stdio):** Draft documents live in process memory only. No persistence survives process exit. Use `get_topology` or `render_svg` to retrieve content before stopping the server.
+- **Hosted MCP endpoint (`/mcp`):** Private drafts are stored in a per-user hosted registry backed by Cloudflare Durable Objects, isolated to the authenticated GitHub identity.

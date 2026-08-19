@@ -1,0 +1,68 @@
+---
+title: "Layout Quality and Validation for Agent-Generated Diagrams"
+sidebarTitle: "Layout & Validation"
+description: "Use Topology Dojo's validate, tidy, balance, layout_guidelines, and inspect_render tools to produce overlap-free, well-formed topology diagrams from AI agents."
+---
+
+Agent-generated diagrams often have overlapping nodes and poor spacing. Topology Dojo provides a full set of tools to detect, correct, and verify layout quality before rendering — so you get a clean, readable diagram every time.
+
+## The Agent Layout Loop
+
+The recommended sequence for every agent-generated diagram is:
+
+**generate → `validate_topology` → `tidy_topology` or `balance_topology` → `inspect_render` → `render_svg`**
+
+Start by generating the diagram content, then validate for both semantic and layout problems. Use tidy or balance to resolve layout warnings automatically. Run `inspect_render` as a final visual QA check, and only call `render_svg` once the report is clean.
+
+## `layout_guidelines`
+
+Call `layout_guidelines` before placing nodes in a large diagram. It returns quantitative rules — grid step, minimum node gap, edge margin, and zone padding — plus prose guidance. Nodes placed according to these rules will pass layout checks and require fewer tidy passes later.
+
+## `validate_topology`
+
+`validate_topology` checks two classes of problems:
+
+- **Semantics:** dangling references, duplicate IDs, unknown types, enum values out of range.
+- **Layout:** overlapping nodes, crowding, off-page content, zone collisions.
+
+It returns a list of problems classified as **errors** or **warnings**. Fix all semantic errors before rendering. Use `tidy_topology` or `balance_topology` to resolve layout warnings — they are advisory and never block rendering, but they do affect visual quality.
+
+## `tidy_topology`
+
+`tidy_topology` is the lighter layout pass. It:
+
+- snaps nodes to the grid,
+- pushes apart overlapping nodes,
+- keeps all content inside the page bounds.
+
+Zones automatically resize around their tidied members. Use `tidy_topology` after generation or whenever minor positional adjustments are needed.
+
+## `balance_topology`
+
+`balance_topology` runs the full tidy pass, then additionally aligns nodes into rows and columns and centers the result on the page. Use `balance_topology` when you want a regular, crisp finish rather than just de-overlapping.
+
+## `layout_topology`
+
+`layout_topology` rebuilds the arrangement from scratch using one of four algorithms. Use it when `tidy_topology` and `balance_topology` are insufficient, or when you want a completely new layout:
+
+| Algorithm | Best for |
+|-----------|----------|
+| `hierarchical` | Layered arrangement driven by link direction |
+| `grid` | Regular rows and columns |
+| `circular` | Elements arranged in a ring |
+| `force` | Force-directed layout, useful for organic topologies |
+
+## `inspect_render`
+
+`inspect_render` is visual QA without the SVG payload. It analyzes the drawn geometry and returns severity-tagged findings across four categories:
+
+- **Page/viewBox bounds and margins:** content crop or clipping.
+- **Label legibility:** overflows, collisions, truncation (labels beyond 24 characters are truncated in exports).
+- **Link routing:** crossings, links routing through unrelated node boxes, degenerate geometry.
+- **Density and balance:** overlap clusters, crowding, unbalanced whitespace.
+
+Findings are tagged as `problem` (must fix before rendering) or `note` (advisory). Use `inspect_render` as the cheap final QA step after validate/tidy/balance and before `render_svg`, `share_topology`, or `export_flipbook`.
+
+<Tip>
+  Only call `render_svg` once, after the `inspect_render` report is clean. SVG responses can be up to 2 MiB — rendering repeatedly wastes quota and fills model context.
+</Tip>

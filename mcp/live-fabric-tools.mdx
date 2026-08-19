@@ -1,0 +1,49 @@
+---
+title: "Live EdgeConnect Fabric Tools for MCP Agents"
+sidebarTitle: "Live Fabric Tools"
+description: "Use Topology Dojo's optional live-data MCP tools to query an SD-WAN fabric's appliances, tunnels, flows, and policies — then build a topology automatically."
+---
+
+When a deployment is configured with an SD-WAN fabric provider, Topology Dojo exposes a set of live-data MCP tools that let agents query the fabric and automatically build a topology from real inventory data.
+
+<Note>
+  These tools only appear when the deployment has configured a `TopologyProvider`. Their absence is normal and does not mean the core MCP server is unhealthy. Confirm activation with your deployment operator.
+</Note>
+
+## Available Live-Data Tools
+
+| Tool | Purpose |
+|------|---------|
+| `describe_data_source` | Identify the connected fabric data source. |
+| `list_appliances` | List all appliances in the fabric. |
+| `list_tunnels` | List underlay and overlay tunnels. |
+| `get_overlay_policies` | Retrieve overlay / business-intent policy definitions. |
+| `list_flows` | Query fabric flow tables (active and recently-ended flows). |
+| `get_flow_details` | Get per-flow detail for a specific flow. |
+| `build_flow_topology` | One-shot: create a layered, animated, tidy topology document from the selected fabric and flows. |
+
+## `build_flow_topology`
+
+`build_flow_topology` is the fastest path from fabric data to a finished diagram. In a single call it creates a complete document:
+
+- **Appliances** become nodes.
+- **Sites** become zones.
+- **Underlay and overlay tunnels** become links placed on their respective layers.
+- **Flows** become animated flow paths with per-hop data.
+- **Policy markers** are applied for the steering overlay.
+
+After assembling the content, the tool automatically runs layout, tidy, and validate passes. Once it returns, treat the result like any agent-authored diagram: review the resulting Problems list and run `inspect_render` before rendering or sharing.
+
+## Local Demo Mode
+
+For local development without fabric access, start the MCP server with a built-in fixture fabric using the mock provider:
+
+```bash
+TOPOLOGY_PROVIDER=mock npm run mcp
+```
+
+The mock provider uses a built-in fixture fabric and does not require live credentials.
+
+<Warning>
+  Live-data tools expose fabric inventory, overlay policies, and flow tables to every authenticated MCP session unless restricted by the deployment's allowlist configuration. Do not use production fabric credentials without confirming the deployment's access controls with your operator.
+</Warning>

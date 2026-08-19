@@ -1,0 +1,145 @@
+---
+title: "Topology Dojo Editor Anatomy and Navigation"
+sidebarTitle: "Canvas Basics"
+description: "Learn the six areas of the Topology Dojo canvas editor — toolbar, node library, canvas, minimap, pages strip, and properties panel."
+---
+
+The Topology Dojo editor is organized into six areas. Understanding the layout helps you find tools quickly.
+
+## Editor Areas
+
+### 1. Top Toolbar
+
+The top toolbar provides access to:
+
+- **File actions** — new, open, download, and share (on hosted deployments)
+- **Undo and redo**
+- **Export buttons** — svg, png, and the **⤓ export…** menu (PDF, flipbook HTML, clipboard PNG, selection-only exports)
+- **Templates** — start from a built-in template via **＋ template…**
+- **Drawing tools** — select, link, anchor, and hand tool
+- **View controls** — including **▶ Present** for full-screen playback
+- **Layout actions** — tidy, balance, arrange, and fit to content
+- **Selection actions** — align, distribute, and select-by-type controls
+- **Workspace, profile, admin, and account chips** (hosted deployments only)
+
+### 2. Node Library
+
+The searchable, categorized catalog on the left side of the editor. Type in **Search nodes…** to filter by name, type, category, or known aliases. The Node library also holds:
+
+- Document **custom nodes** — types you have designed for this document
+- **Stencils** — reusable saved node groups
+
+### 3. Canvas
+
+The central drawing surface. It displays:
+
+- The **current page** contents
+- **Selection overlay** and selection handles
+- **Smart guides** for alignment and spacing during drags
+- **Link handles** and connection dots on hover
+- **Problem badges** on elements with validation findings
+- **Zoom and pan controls**
+- A **mini style bar** that floats above the selection — color swatches and frame emphasis for nodes, plus link type and routing for a selected link (hides during gestures; the Properties panel remains the complete styling surface)
+
+### 4. Minimap
+
+A small overview panel housed inside the Node library area. The minimap shows content outside the current viewport, making it easy to navigate large diagrams. Toggle it with **M**.
+
+### 5. Pages Strip
+
+The filmstrip along the bottom of the editor. It shows all pages in the document and includes controls for:
+
+- Playback (play, pause, and per-page hold and transition settings)
+- Page management (add, duplicate, reorder, rename, and delete pages)
+
+Toggle the pages strip with **F**.
+
+### 6. Properties and Problems Panel
+
+A resizable right column with two modes:
+
+- **Properties** — follows the current selection; shows document and page settings when nothing is selected, and element-specific fields when a node, link, anchor, or zone is selected
+- **Problems** — shows validation and layout findings across all pages
+
+Toggle Properties with **P**. The panel, minimap, palette, and filmstrip each remember their display state when browser storage is available.
+
+---
+
+## Keyboard Shortcuts
+
+Use the **?** key at any time to open the shortcut reference overlay. All shortcuts below are suppressed while typing in an input or while a dialog or menu owns focus.
+
+| Keys | Action |
+|---|---|
+| V | Select / move |
+| L | Draw link |
+| A | Drop anchor |
+| Space or H | Hand tool; drag to pan |
+| Ctrl/Cmd+Z | Undo |
+| Ctrl/Cmd+Shift+Z or Ctrl+Y | Redo |
+| Ctrl/Cmd+C, X, V | Copy, cut, paste |
+| Ctrl/Cmd+Alt+C | Copy format |
+| Ctrl/Cmd+Alt+V | Paste format onto the selection |
+| Ctrl/Cmd+D | Duplicate |
+| Ctrl/Cmd+L | Lock or unlock |
+| Delete or Backspace | Delete selection |
+| [ or ] | Send back or bring forward |
+| Ctrl/Cmd+[ or Ctrl/Cmd+] | Send to back or bring to front |
+| Ctrl/Cmd+A | Select all |
+| Shift-click | Add to selection |
+| Arrow keys | Nudge; Shift makes the step ten times larger |
+| Left/Right Arrow with no selection | Move to the previous or next page |
+| Mouse wheel | Zoom toward the cursor |
+| Space-drag or middle-drag | Pan |
+| 0 | Fit to content |
+| Ctrl/Cmd+F | Find and jump to a node (labels, ids, types, metadata) |
+| Double-click node/link/zone | Rename in place (Enter commits, Escape cancels) |
+| Double-click empty canvas | Quick-add: type to pick a node type, Enter places it |
+| Ctrl/Cmd+click | Follow an element's hyperlink (when `href` is set) |
+| Pinch / two-finger drag (touch) | Zoom about and pan with the gesture |
+| R | Toggle grid |
+| G | Toggle snap |
+| M or P | Toggle minimap or Properties |
+| B | Toggle Node library |
+| F | Toggle pages strip |
+| C | Calm Canvas |
+| T | Tidy layout |
+| Shift+T | Balance layout |
+| ? | Open the shortcut reference |
+| Escape | Close the topmost dialog/menu; otherwise clear selection and return to Select |
+
+---
+
+## Zoom and Pan
+
+- **Mouse wheel** — zooms toward the cursor position
+- **Space-drag or middle-drag** — pans the canvas
+- **0** — fits all content on the current page into the viewport
+- **Pinch / two-finger drag (touch)** — zooms about the gesture's midpoint and pans; single-finger editing is unchanged
+
+---
+
+## Using Find (Ctrl+F)
+
+Press **Ctrl/Cmd+F** to open the Find bar. It searches across:
+
+- Node **labels** and **sublabels**
+- Node **IDs** and **types**
+- **Metadata keys and values** — find a node by the IP address, hostname, or model stored on it
+
+Each result row shows why it matched. Click a result to jump to that node on its page.
+
+---
+
+## Panel Visibility Shortcuts
+
+Toggle any panel on or off with a single key:
+
+| Key | Panel |
+|---|---|
+| B | Node library |
+| M | Minimap |
+| P | Properties |
+| F | Pages strip |
+
+Panels remember their open/closed state between sessions when browser storage is available. On a phone-width viewport (640 px and below) the Node library and Properties panel start collapsed, and Properties opens as a drawer over the canvas.

@@ -1,0 +1,65 @@
+---
+title: "Run Topology Dojo MCP Server Locally"
+sidebarTitle: "Local Setup"
+description: "Set up the Topology Dojo MCP server locally over stdio and connect it to an MCP client like Claude Desktop or Claude Code."
+---
+
+The local MCP server runs over stdio from the Topology Dojo repository. It exposes the full set of private-draft authoring tools. There is no authentication requirement; state is process-local and does not persist after the process ends.
+
+## Prerequisites
+
+- **Node.js** — required to run `tsx` and the `npm` scripts in the repository.
+- **topology-dojo repository** — cloned locally on your machine.
+
+## Start the Server
+
+1. Install dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+2. Run the MCP server:
+
+   ```bash
+   npm run mcp
+   ```
+
+The server speaks MCP over stdio and is ready for connections.
+
+## Connect to Claude Desktop / Claude Code
+
+Configure your MCP client with the following JSON, replacing `/path/to/topology-dojo` with the actual path to the repository on your machine:
+
+```json
+{
+  "mcpServers": {
+    "topology-dojo": {
+      "command": "npm",
+      "args": ["run", "--silent", "mcp"],
+      "cwd": "/path/to/topology-dojo"
+    }
+  }
+}
+```
+
+## Using the Mock Fabric Provider
+
+For local demo or development work when you have no SD-WAN fabric access, set `TOPOLOGY_PROVIDER=mock` before running the server:
+
+```bash
+TOPOLOGY_PROVIDER=mock npm run mcp
+```
+
+This enables the live-data tools using a built-in fixture fabric, so you can exercise fabric-related functionality without connecting to a real Orchestrator.
+
+## Local Server Limitations
+
+- No OAuth or authentication — the server trusts all local stdio connections.
+- Share link tools (`share_topology`, `list_shares`, `unpublish_topology`) are **not registered** — there is no KV store or hosted origin available locally.
+- Private drafts live only for the life of the process — topology state is held in memory and is gone when the server stops.
+- Export JSON before stopping — `get_topology` returns the full document JSON; save it to a file if you need to resume work later.
+
+<Tip>
+  Always call `get_topology` (or `import_topology` to a file) before stopping the local MCP process. Once the process ends, any unsaved drafts are permanently lost.
+</Tip>

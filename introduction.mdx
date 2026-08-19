@@ -1,0 +1,47 @@
+---
+title: "What is Topology Dojo?"
+sidebarTitle: "Introduction"
+description: "Topology Dojo is a network topology diagram studio with a canvas editor and headless MCP API. Learn the document model, surfaces, and core concepts."
+---
+
+**Topology Dojo** is a studio for building network topology diagrams. At its heart is a shared document model that both humans and AI agents can author, validate, and render — using the same nodes, links, annotations, layout rules, and export formats. Humans use the direct-manipulation canvas editor in the browser; AI agents connect through the Model Context Protocol (MCP) API. Because both paths write the same document contract, a diagram started by a person can be continued by an agent and vice versa, with no translation step in between. Documents use a **flipbook model**: each page is a complete, standalone topology frame — not a delta from the previous page — so you edit frames directly and "animate" by flipping between them.
+
+## The Document Model
+
+A **document** is an ordered list of **pages**. Every page is a self-contained topology frame that can hold:
+
+- **Nodes** — the devices, services, and infrastructure elements on the diagram.
+- **Links** — connections between nodes (or anchors), with routing, labels, type, and visual properties.
+- **Anchors** — free-floating endpoints used when a link route should terminate somewhere other than a node.
+- **Zones** — visual groupings that surround and label a set of related nodes.
+- **Flow paths** — ordered routes through nodes or anchors that represent traffic, data, or policy flows.
+- **Policy markers** — badges attached to nodes that indicate applied policies such as inspect, allow, deny, encrypt, NAT, ZTNA, and more.
+
+Duplicating a page deep-copies it so each frame can be edited independently. The document also carries custom node definitions, reusable stencils, layers, a legend, and an optional brand palette — all of which travel with the document JSON through every export and share path.
+
+## Three Ways to Author
+
+<CardGroup cols={3}>
+  <Card title="Browser Editor" icon="browser">
+    The interactive canvas editor runs in the browser. Use it to draw, label, annotate, validate, lay out, and export diagrams — or hand a document off to a revisioned Agent Workspace for collaborative review.
+  </Card>
+  <Card title="Headless API" icon="square-terminal">
+    The `src/api` layer lets you build, mutate, validate, lay out, and render a document entirely in code with no browser or DOM required. The GUI is just one client of this same API.
+  </Card>
+  <Card title="MCP (AI Agents)" icon="robot">
+    The Model Context Protocol server exposes the full authoring API as MCP tools — available locally over stdio (`npm run mcp`) or hosted at the `/mcp` endpoint. Any MCP-compatible AI agent can discover, create, validate, and publish diagrams without human input.
+  </Card>
+</CardGroup>
+
+## Core Concepts
+
+| Concept | Definition |
+|---|---|
+| **Document** | The top-level container: an ordered list of pages plus custom node definitions, stencils, layers, legend, and brand palette. The document JSON is the authoring contract shared by all surfaces. |
+| **Page** | A complete, standalone topology frame. Each page holds its own nodes, links, anchors, and annotations. Duplicating a page deep-copies it for independent editing. |
+| **Node** | A device, service, or infrastructure element placed on a page. Nodes have a type, label, color, metadata, and optional status indicator. |
+| **Link** | A connection between two nodes or anchors. Links carry type, routing style, labels, VLAN, bandwidth, transport, and other properties. |
+| **Anchor** | A free-floating point used as a link endpoint when a route should terminate somewhere other than a node — useful for precise waypoint control. |
+| **Zone** | A visual grouping that surrounds a set of related nodes with a labeled boundary. Zones can be nested and assigned to layers. |
+| **Flow Path** | An ordered sequence of nodes or anchors representing a traffic, data, or policy flow. Flow paths support animated presentation, color, and per-hop metadata. |
+| **Policy Marker** | A badge attached to a node that indicates an applied policy or platform (for example: inspect, deny, encrypt, ZTNA, MFA, or a specific OS). Markers can optionally associate with a flow path. |

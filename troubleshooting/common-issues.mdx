@@ -1,0 +1,51 @@
+---
+title: "Troubleshooting Common Topology Dojo Issues"
+sidebarTitle: "Common Issues"
+description: "Fix common problems in Topology Dojo: save warnings, file import errors, overlapping nodes, export failures, authentication loops, and missing features."
+---
+
+This page covers the most common issues you might encounter in Topology Dojo, with steps to resolve each one.
+
+<AccordionGroup>
+
+  <Accordion title="The save indicator says ⚠ not saved — download JSON">
+    Browser storage is unavailable or full. Click the warning immediately to download JSON — this saves your work to a local file. Then free browser storage or change the browser storage policy, make another edit, and verify that **✓ saved** appears before closing the tab.
+  </Accordion>
+
+  <Accordion title="A public link says the topology was not found">
+    The ID may be wrong, the snapshot may have expired after 30 days, or the stored value may be unavailable. Ask the publisher to publish a new snapshot. There is no recovery from the public URL after expiry — expired snapshots cannot be restored.
+  </Accordion>
+
+  <Accordion title="The editor reports an invalid JSON file">
+    Confirm the file is a Topology Dojo document or a recognized legacy Topology Studio save. Do not rename arbitrary JSON files to import them. If a native document loads with issues, open **Problems** and repair reported identifiers, references, values, or geometry before relying on the result.
+  </Accordion>
+
+  <Accordion title="A converted legacy file has warnings">
+    This is expected for unsupported legacy concepts. Keep the original file, download the converted Topology Dojo JSON separately, and visually review every page, annotation, label, link route, and export before treating the conversion as complete.
+  </Accordion>
+
+  <Accordion title="Nodes overlap or content is off-page">
+    Open **Problems**, then press **T** (tidy). Use **Shift+T** (balance) for a regular row/column finish, or **arrange…** when the whole layout needs rebuilding. Finish with **fit to content**, inspect any important manual routes, and re-check **Problems** to confirm the findings are resolved.
+  </Accordion>
+
+  <Accordion title="PNG export fails">
+    PNG rasterization is browser-only. Use **svg** as a lossless fallback. Verify the current page renders correctly in the canvas, then use a supported local SVG-to-PNG workflow if the browser still cannot create the raster.
+  </Accordion>
+
+  <Accordion title="Agent Workspace is missing or disabled">
+    Workspace controls require a hosted deployment, a signed-in account, and the workspace feature enabled for that deployment. Local Vite editing still autosaves, but it cannot emulate the hosted workspace service.
+  </Accordion>
+
+  <Accordion title="Authentication loops or fails">
+    For the hosted editor, sign out and retry **Sign in with GitHub**. For MCP, remove the stale client authorization and reconnect so OAuth discovery runs again.
+  </Accordion>
+
+  <Accordion title="Preferences or admin are unavailable">
+    These features are independently gated. Their absence does not affect ordinary editing. Contact the deployment owner to confirm whether profiles or analytics are enabled and whether the signed-in identity has the required role.
+  </Accordion>
+
+  <Accordion title="Live-data tools are missing from MCP">
+    Live-data tools only appear when a TopologyProvider is configured. Confirm **TOPOLOGY_PROVIDER=mock** for local demo usage, or verify the correct Orchestrator environment values (**LIVE_DATA_ENABLED=true**, **ORCH_BASE_URL**, and **ORCH_API_KEY**) for EdgeConnect. If either required value is absent, the live tools are not registered.
+  </Accordion>
+
+</AccordionGroup>

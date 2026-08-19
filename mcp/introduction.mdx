@@ -1,0 +1,55 @@
+---
+title: "Topology Dojo MCP: AI Agent Diagram Authoring"
+sidebarTitle: "Introduction"
+description: "Topology Dojo's MCP server exposes 55 tools so AI agents can create, edit, validate, and render network topology diagrams using the same API the GUI uses."
+---
+
+Topology Dojo ships a Model Context Protocol (MCP) server that gives AI agents the same authoring capability as the browser editor. Every diagram field the GUI can express is reachable through MCP tools. You can run the MCP server locally over stdio or connect to the hosted endpoint at `/mcp`.
+
+## What You Can Do With MCP
+
+1. Create and manage topology documents (private drafts)
+2. Add nodes, links, anchors, zones, flow paths, and policy markers
+3. Validate diagrams and auto-layout with tidy / balance / arrange
+4. Render to SVG or self-playing Flipbook HTML
+5. Publish public share links
+6. Collaborate in a shared Agent Workspace with proposal + review flow
+7. Pull from a live SD-WAN fabric (optional, deployment-dependent)
+
+## Two Deployment Modes
+
+| Mode | Transport | Auth | Persistence | Share links |
+|------|-----------|------|-------------|-------------|
+| Local stdio | stdio | None | Process memory | Not available |
+| Hosted /mcp | Streamable HTTP | OAuth 2.1 (GitHub) | Server Durable Objects | Available |
+
+## The Golden Rule
+
+Prefer one atomic `edit_topology` batch over many per-element `add_node` / `add_link` calls. A batch is one quota unit and avoids exhausting tool budgets.
+
+## Rate Limits (remote only)
+
+| Category | Limit | Scope |
+|----------|-------|-------|
+| Mutating tools (writes, proposals, etc.) | 120 / 60s | Authenticated GitHub user |
+| `share_topology` | 8 / 300s | Authenticated GitHub user |
+| `render_svg` response size | 2 MiB UTF-8 | Per response |
+| `export_flipbook` response size | 6 MiB UTF-8 | Per response |
+| Public `GET /api/topology/:id` | 60 / 60s | Client IP |
+
+Rate-limited calls return an error with: `rate limited (<bucket>: <n> per <window>s). Retry after <seconds>s.`
+
+<CardGroup cols={2}>
+  <Card title="Local Setup" href="/mcp/local-setup">
+    Run the MCP server from the repository over stdio — no auth required.
+  </Card>
+  <Card title="Hosted Setup" href="/mcp/hosted-setup">
+    Connect to the deployed `/mcp` endpoint with OAuth 2.1 and GitHub.
+  </Card>
+  <Card title="Private Draft Workflow" href="/mcp/private-draft-workflow">
+    Build, validate, render, and share topology documents as an agent.
+  </Card>
+  <Card title="Tool Reference" href="/mcp/tool-reference">
+    Full listing of all 55 MCP tools with purpose and usage notes.
+  </Card>
+</CardGroup>

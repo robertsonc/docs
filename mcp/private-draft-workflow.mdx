@@ -1,0 +1,73 @@
+---
+title: "Build a Topology Diagram with MCP: Private Draft Workflow"
+sidebarTitle: "Private Draft Workflow"
+description: "Follow the step-by-step golden workflow to create, populate, validate, tidy, and render a topology diagram through Topology Dojo's MCP tools."
+---
+
+The private draft workflow is the standard pattern for building a topology diagram with an AI agent. Follow these steps to create a well-formed, validated, visually clean diagram and render it to SVG or publish a share link.
+
+## The Golden Workflow
+
+<Steps>
+  <Step title="Discover the vocabulary">
+    Call `describe_capabilities` to discover node, link, and annotation types. Start with the compact index, then request full fields for relevant types using `types:[…]` or `query:"…"`.
+  </Step>
+  <Step title="Read layout rules">
+    Call `layout_guidelines` to read quantitative layout rules before placing nodes.
+  </Step>
+  <Step title="Load authoring guidance">
+    Call `get_authoring_guidance` (if authoring profiles are enabled) with the task archetype.
+  </Step>
+  <Step title="Create the document">
+    Call `create_topology` (or `create_from_template` / `import_topology`) to create the document.
+  </Step>
+  <Step title="Add content in a single batch">
+    Use `edit_topology` with a batch of ordered operations — one call for the whole diagram is far more efficient than calling `add_node` / `add_link` repeatedly.
+  </Step>
+  <Step title="Validate">
+    Call `validate_topology` to get a list of problems. Fix semantic errors.
+  </Step>
+  <Step title="Fix layout warnings">
+    Call `tidy_topology` or `balance_topology` to resolve layout warnings.
+  </Step>
+  <Step title="Visual QA">
+    Call `inspect_render` for a compact visual-quality report (crop, labels, link routing, density).
+  </Step>
+  <Step title="Render or publish">
+    Call `render_svg` once the inspection report is clean. Use `export_flipbook` for all pages or `share_topology` for a public snapshot (hosted only).
+  </Step>
+  <Step title="Export JSON">
+    Call `get_topology` to retrieve or export the document JSON before ending a local stdio process.
+  </Step>
+</Steps>
+
+## Key Rules
+
+- Prefer one `edit_topology` batch over many `add_node` / `add_link` calls.
+- `render_svg` and `inspect_render` default to page 0; pass `pageIndex` for other pages.
+- Element creation tools default to the most recently added page; pass `pageIndex` to target another.
+- Only render once — after the inspection report is clean.
+
+## Templates
+
+Call `list_templates` to see available templates:
+
+- Three-tier web app
+- SD-WAN branch
+- ZTNA user-to-app
+- Firewall + DMZ
+- Spine-leaf fabric
+- Hub and spoke
+
+Then call `create_from_template` with the template name to instantiate it as a new document.
+
+## Import from Other Formats
+
+Call `import_topology` with a topology ID plus one of the following `format` values:
+
+| Format | Description |
+|--------|-------------|
+| `"json"` | A Topology Dojo or legacy Topology Studio JSON string |
+| `"mermaid"` | A Mermaid flowchart string |
+| `"csv"` | Nodes/links CSV sections or a bare `from,to` edge list |
+| `"auto"` | Auto-detection (default) |
