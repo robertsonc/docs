@@ -1,7 +1,7 @@
 ---
-title: "Run Topology Dojo MCP Server Locally"
+title: "Run the Topology Dojo MCP Server Locally via stdio"
 sidebarTitle: "Local Setup"
-description: "Set up the Topology Dojo MCP server locally over stdio and connect it to an MCP client like Claude Desktop or Claude Code."
+description: "Set up the Topology Dojo MCP server locally over stdio and connect it to an MCP client like Claude Desktop or Claude Code with no auth required."
 ---
 
 The local MCP server runs over stdio from the Topology Dojo repository. It exposes the full set of private-draft authoring tools. There is no authentication requirement; state is process-local and does not persist after the process ends.
@@ -56,7 +56,7 @@ This enables the live-data tools using a built-in fixture fabric, so you can exe
 ## Local Server Limitations
 
 - No OAuth or authentication — the server trusts all local stdio connections.
-- Share link tools (`share_topology`, `list_shares`, `unpublish_topology`) are **not registered** — there is no KV store or hosted origin available locally.
+- Share link tools (`share_topology`, `list_shares`, `unpublish_topology`) are **not registered** — they require the hosted `/mcp` endpoint and are unavailable in the local stdio server.
 - Private drafts live only for the life of the process — topology state is held in memory and is gone when the server stops.
 - Export JSON before stopping — `get_topology` returns the full document JSON; save it to a file if you need to resume work later.
 

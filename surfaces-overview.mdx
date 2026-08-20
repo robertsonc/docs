@@ -1,7 +1,7 @@
 ---
-title: "Choosing the Right Surface in Topology Dojo"
+title: "Topology Dojo Surfaces: Hosted Editor, MCP and More"
 sidebarTitle: "Surfaces"
-description: "Topology Dojo offers five distinct surfaces. Learn which one fits your use case — browser editor, local dev, shared viewer, or MCP agent."
+description: "Compare Topology Dojo's five surfaces — hosted browser editor, local dev server, public share viewer, and local and hosted MCP — to pick the best fit."
 ---
 
 Topology Dojo has multiple surfaces designed for different audiences and workflows. Picking the right one depends on whether you want to draw interactively, review a shared diagram, automate generation with an AI agent, or develop and test locally. Each surface has distinct capabilities, authentication requirements, and data storage behavior.
@@ -25,8 +25,8 @@ The **hosted editor** requires GitHub sign-in (`read:user` scope) to access docu
 Where your diagram data lives depends on which surface you use:
 
 - **Hosted browser editor — normal draft:** Saved to `localStorage` in your current browser profile after every edit. Stays local across refresh and sign-out. Not cloud-synced until you hand the document off to an Agent Workspace. Download JSON as a portable backup.
-- **Hosted browser editor — Agent Workspace:** Stored in a per-document Durable Object on Cloudflare (server-backed). Revisioned and recoverable. The browser also caches the last confirmed baseline in IndexedDB for offline resilience.
+- **Hosted browser editor — Agent Workspace:** Stored in a per-document server-backed workspace hosted on Cloudflare. Revisioned and recoverable. The browser also caches the last confirmed baseline locally for offline resilience.
 - **Local browser editor (`npm run dev`):** Same `localStorage` autosave as the hosted editor, but with no server backend. Workspace, share, and account data are unavailable.
 - **Public share viewer (`/v/<id>`):** The shared snapshot is read from hosted KV storage. Recipient edits autosave to a separate `localStorage` slot in the recipient's browser and do not overwrite the original.
 - **Local MCP server (stdio):** Draft documents live in process memory only. No persistence survives process exit. Use `get_topology` or `render_svg` to retrieve content before stopping the server.
-- **Hosted MCP endpoint (`/mcp`):** Private drafts are stored in a per-user hosted registry backed by Cloudflare Durable Objects, isolated to the authenticated GitHub identity.
+- **Hosted MCP endpoint (`/mcp`):** Private drafts are stored in a per-user hosted registry on Cloudflare, isolated to the authenticated GitHub identity.

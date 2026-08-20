@@ -15,7 +15,7 @@ Topology Dojo stores data in several places depending on how you work. Understan
 | Local MCP private draft | MCP process memory | Connected MCP client only | Until process ends; export JSON before stopping |
 | Hosted MCP private draft | Per-user server registry | Authenticated owner | No automatic expiry documented |
 | Canonical Agent Workspace | Hosted Durable Object | Owner + authorized MCP tools | Revisioned; 12 checkpoints; 500 change records |
-| Public share snapshot | Hosted KV + /v/\<id\> URL | Anyone with the URL | 30 days; revoking deletes the snapshot |
+| Public share snapshot | Hosted KV + /v/\<id\> URL | Anyone with the URL | 30 days after publication; publishing again creates a new URL and does not renew the old one; revoking deletes the snapshot |
 | SVG/PNG/PDF/Flipbook export | Downloaded file | Anyone with the file | Outside Topology Dojo after export |
 
 ## Best Practices for Backup

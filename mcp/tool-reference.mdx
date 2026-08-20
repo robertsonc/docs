@@ -1,5 +1,5 @@
 ---
-title: "Topology Dojo MCP Tool Reference"
+title: "Topology Dojo MCP Tools: Complete Reference for Agents"
 sidebarTitle: "Tool Reference"
 description: "Complete reference for all Topology Dojo MCP tools: discovery, document management, content authoring, layout, output, workspace, and preference tools."
 ---
@@ -56,7 +56,7 @@ Topology Dojo's MCP server exposes up to 55 tools. The exact set available depen
 | `tidy_topology` | Auto-arrange: grid-snap + de-overlap + keep in bounds. |
 | `balance_topology` | Tidy then align rows/columns + center. |
 | `layout_topology` | Arrange from scratch: hierarchical, grid, circular, or force-directed. |
-| `inspect_render` | Compact visual-quality report (crop, label legibility, link routing, density). Returns severity-tagged findings. |
+| `inspect_render` | Compact visual-quality report (crop, label legibility, link routing, density). Findings are severity-tagged (`problem` vs `note`) and capped per category, with true totals in `counts`. Defaults to page 0; pass `pageIndex` for other pages. |
 | `render_svg` | Render a page to a standalone SVG string. Pass `visibleLayers` to filter layers. Defaults to page 0. Max 2 MiB. |
 | `export_flipbook` | Self-playing HTML of all pages on their durations. Max 6 MiB. |
 
@@ -79,3 +79,38 @@ Topology Dojo's MCP server exposes up to 55 tools. The exact set available depen
 <Note>
   Authoring preference tools are read-only from MCP. Confirming, scoping, pausing, or deleting rules is a browser-owner action in the Authoring Preferences panel.
 </Note>
+
+## Workspace Tools
+
+Workspace tools operate on canonical shared documents that a browser owner has handed off to an Agent Workspace. Agents are **Suggest only** by default; direct writes require a browser-granted page lease.
+
+| Tool | Purpose |
+|------|---------|
+| `create_workspace` | Create a canonical shared document directly, bypassing the legacy draft path. |
+| `list_workspaces` | List canonical workspaces and legacy drafts without loading document contents. |
+| `get_workspace_manifest` | Returns compact revision, page, count, proposal, and lease status. Rejects a legacy ID without migrating it. |
+| `describe_workspace_operations` | On-demand versioned operation vocabulary. Call only when `operationSchemaRevision` changes. |
+| `get_workspace_changes` | Bounded summaries or exact operations since a given revision (default: summaries). |
+| `get_workspace_elements` | Targeted, paginated element hydration for one page (up to 100 elements per call). |
+| `propose_workspace_changes` | Submit a named semantic change set for browser-owner review. This is the default write path. |
+| `apply_workspace_changes` | Direct semantic commit. Only valid inside a live UI-granted current-page lease. |
+| `create_checkpoint` | Snapshot the workspace as a named checkpoint (restore and fork remain browser-owner actions). |
+| `list_checkpoints` | List named checkpoints: id, name, revision, page count, and author. |
+
+Workspace operation batches accept at most 250 operations or 524,288 serialized bytes. A workspace holds at most 12 named checkpoints.
+
+## Live-Data Tools (Optional)
+
+These tools are registered only when the deployment is configured with a fabric data provider. Their absence is normal and does not indicate that the core MCP server is unhealthy.
+
+| Tool | Purpose |
+|------|---------|
+| `describe_data_source` | Identify the connected fabric data source. |
+| `list_appliances` | List all appliances in the fabric inventory. |
+| `list_tunnels` | List underlay and overlay tunnels. |
+| `get_overlay_policies` | Retrieve overlay and business-intent policy definitions. |
+| `list_flows` | Query fabric flow tables (active and recently-ended flows). |
+| `get_flow_details` | Get per-flow detail for a specific flow. |
+| `build_flow_topology` | One-shot: create a layered, animated, tidy document from the selected fabric and flows — includes layers, zones, tunnels, animated paths, and markers — then runs layout, tidy, and validate automatically. |
+
+For local development without a live fabric, use `TOPOLOGY_PROVIDER=mock` to start the server with a built-in fixture fabric.

@@ -1,5 +1,5 @@
 ---
-title: "Adding and Connecting Nodes in Topology Dojo"
+title: "Nodes, Links, and Connection Editing in Topology Dojo"
 sidebarTitle: "Nodes & Links"
 description: "Add nodes from the library, connect them with links, set properties, use stencils and custom node types in Topology Dojo's canvas editor."
 ---
@@ -28,7 +28,7 @@ There are three ways to add nodes to the canvas:
 - **Lock** an item with **Ctrl/Cmd+L** (or via the context menu) to prevent accidental moves.
 - Use **[** and **]** for one-step stacking changes, or add Ctrl/Cmd to send an item fully to the back or front.
 
-When multiple nodes are selected, the toolbar exposes align (left, horizontal centers, right, top, vertical middles, bottom) and distribute (horizontally or vertically) actions.
+When multiple nodes are selected, the toolbar exposes align (left, horizontal centers, right, top, vertical middles, bottom) and distribute (horizontally or vertically) actions. The toolbar also shows **select…** actions to quickly extend the selection by **same type**, **same color**, **connected (grow)**, **invert**, or **all**.
 
 ---
 
@@ -87,6 +87,19 @@ There are two gestures for creating a link:
 - Wi-Fi
 - PoE
 - Optical
+
+---
+
+## Anchors
+
+An anchor is a free-floating endpoint for a link — useful when a route should end or bend at a point that isn't attached to a node.
+
+1. Choose **anchor** or press **A**.
+2. Click the page to place the anchor.
+3. Use the link tool to connect a node or another anchor to it.
+4. Return to **select** (**V**) to move it or edit its X/Y position in Properties.
+
+Deleting an anchor also cleans up its dependent link references. Anchors are valid link endpoints and flow-path waypoints, but are not valid zone members.
 
 ---
 

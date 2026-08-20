@@ -1,5 +1,5 @@
 ---
-title: "What is Topology Dojo?"
+title: "Topology Dojo: Collaborative Network Diagram Studio"
 sidebarTitle: "Introduction"
 description: "Topology Dojo is a network topology diagram studio with a canvas editor and headless MCP API. Learn the document model, surfaces, and core concepts."
 ---
@@ -26,7 +26,7 @@ Duplicating a page deep-copies it so each frame can be edited independently. The
     The interactive canvas editor runs in the browser. Use it to draw, label, annotate, validate, lay out, and export diagrams — or hand a document off to a revisioned Agent Workspace for collaborative review.
   </Card>
   <Card title="Headless API" icon="square-terminal">
-    The `src/api` layer lets you build, mutate, validate, lay out, and render a document entirely in code with no browser or DOM required. The GUI is just one client of this same API.
+    The headless authoring API lets you build, mutate, validate, lay out, and render a document entirely in code with no browser or DOM required. The browser editor is just one client of this same API.
   </Card>
   <Card title="MCP (AI Agents)" icon="robot">
     The Model Context Protocol server exposes the full authoring API as MCP tools — available locally over stdio (`npm run mcp`) or hosted at the `/mcp` endpoint. Any MCP-compatible AI agent can discover, create, validate, and publish diagrams without human input.

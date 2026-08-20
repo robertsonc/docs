@@ -1,10 +1,10 @@
 ---
-title: "Connect to Topology Dojo's Hosted MCP Endpoint"
+title: "Connect an MCP Client to the Hosted Topology Dojo Endpoint"
 sidebarTitle: "Hosted Setup"
 description: "Connect an MCP client to the Topology Dojo hosted /mcp endpoint using OAuth 2.1 with GitHub for persistent drafts, workspaces, and share links."
 ---
 
-The hosted Topology Dojo MCP endpoint runs on Cloudflare at your deployment's `/mcp` URL. It uses OAuth 2.1 with GitHub sign-in — no token to paste — and provides persistent private drafts, Agent Workspace collaboration, and public share links.
+The hosted Topology Dojo MCP endpoint is available at your deployment's `/mcp` URL. It uses OAuth 2.1 with GitHub sign-in — no token to paste — and provides persistent private drafts, Agent Workspace collaboration, and public share links.
 
 ## Connecting Your MCP Client
 
@@ -33,5 +33,5 @@ Hosted MCP drafts are isolated by your authenticated GitHub identity. Other user
 Your hosted MCP session and the browser editor share the same GitHub identity. A document you create via MCP (`create_topology`) can be opened directly in the browser. A document that the browser owner hands off via **Agent Workspace** becomes available to your MCP agent through the workspace tools (`list_workspaces`, `get_workspace_manifest`, etc.).
 
 <Note>
-  Local Vite development (`npm run dev`) does not connect to the hosted MCP endpoint. Use the deployed URL — `https://<deployment-domain>/mcp` — for end-to-end hosted testing, including OAuth, persistent drafts, share links, and workspace collaboration.
+  Use the deployed URL — `https://<deployment-domain>/mcp` — for end-to-end hosted testing, including OAuth, persistent drafts, share links, and workspace collaboration. A local repository clone does not connect to the hosted endpoint.
 </Note>

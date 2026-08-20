@@ -1,13 +1,13 @@
 ---
-title: "Live EdgeConnect Fabric Tools for MCP Agents"
+title: "Live EdgeConnect Fabric Tools for MCP Topology Agents"
 sidebarTitle: "Live Fabric Tools"
-description: "Use Topology Dojo's optional live-data MCP tools to query an SD-WAN fabric's appliances, tunnels, flows, and policies — then build a topology automatically."
+description: "Query an SD-WAN fabric's appliances, tunnels, flows, and policies with Topology Dojo live-data MCP tools and build a topology diagram automatically."
 ---
 
-When a deployment is configured with an SD-WAN fabric provider, Topology Dojo exposes a set of live-data MCP tools that let agents query the fabric and automatically build a topology from real inventory data.
+When a deployment is configured with an SD-WAN fabric provider, Topology Dojo exposes a set of live-data MCP tools that let agents query the fabric and automatically build a topology from real inventory data. These tools are optional — if they are absent from your tool list, the core MCP server is still fully healthy; they simply have not been enabled on the deployment you are using.
 
 <Note>
-  These tools only appear when the deployment has configured a `TopologyProvider`. Their absence is normal and does not mean the core MCP server is unhealthy. Confirm activation with your deployment operator.
+  Live-data tools only appear when the deployment has configured a fabric data provider. Their absence is normal. Confirm activation with your deployment operator before relying on live fabric access.
 </Note>
 
 ## Available Live-Data Tools

@@ -1,7 +1,7 @@
 ---
 title: "Layout Quality and Validation for Agent-Generated Diagrams"
 sidebarTitle: "Layout & Validation"
-description: "Use Topology Dojo's validate, tidy, balance, layout_guidelines, and inspect_render tools to produce overlap-free, well-formed topology diagrams from AI agents."
+description: "Produce clean, overlap-free topology diagrams using Topology Dojo's validate, tidy, balance, layout_guidelines, and inspect_render MCP tools."
 ---
 
 Agent-generated diagrams often have overlapping nodes and poor spacing. Topology Dojo provides a full set of tools to detect, correct, and verify layout quality before rendering — so you get a clean, readable diagram every time.
@@ -61,7 +61,7 @@ Zones automatically resize around their tidied members. Use `tidy_topology` afte
 - **Link routing:** crossings, links routing through unrelated node boxes, degenerate geometry.
 - **Density and balance:** overlap clusters, crowding, unbalanced whitespace.
 
-Findings are tagged as `problem` (must fix before rendering) or `note` (advisory). Use `inspect_render` as the cheap final QA step after validate/tidy/balance and before `render_svg`, `share_topology`, or `export_flipbook`.
+Findings are tagged as `problem` (must fix before rendering) or `note` (advisory), and are capped per category to keep the report compact. True totals across all findings are reported in the `counts` field, so you can see how many were omitted if the cap was reached. Use `inspect_render` as the cheap final QA step after validate/tidy/balance and before `render_svg`, `share_topology`, or `export_flipbook`.
 
 <Tip>
   Only call `render_svg` once, after the `inspect_render` report is clean. SVG responses can be up to 2 MiB — rendering repeatedly wastes quota and fills model context.

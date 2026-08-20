@@ -43,7 +43,7 @@ The private draft workflow is the standard pattern for building a topology diagr
 
 ## Key Rules
 
-- Prefer one `edit_topology` batch over many `add_node` / `add_link` calls.
+- Prefer one `edit_topology` batch over many `add_node` / `add_link` calls. A private-draft batch accepts at most **200 ordered operations**.
 - `render_svg` and `inspect_render` default to page 0; pass `pageIndex` for other pages.
 - Element creation tools default to the most recently added page; pass `pageIndex` to target another.
 - Only render once — after the inspection report is clean.

@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting Common Topology Dojo Issues"
+title: "Common Topology Dojo Issues: Troubleshooting Guide"
 sidebarTitle: "Common Issues"
 description: "Fix common problems in Topology Dojo: save warnings, file import errors, overlapping nodes, export failures, authentication loops, and missing features."
 ---
@@ -45,7 +45,7 @@ This page covers the most common issues you might encounter in Topology Dojo, wi
   </Accordion>
 
   <Accordion title="Live-data tools are missing from MCP">
-    Live-data tools only appear when a TopologyProvider is configured. Confirm **TOPOLOGY_PROVIDER=mock** for local demo usage, or verify the correct Orchestrator environment values (**LIVE_DATA_ENABLED=true**, **ORCH_BASE_URL**, and **ORCH_API_KEY**) for EdgeConnect. If either required value is absent, the live tools are not registered.
+    Live-data tools only appear when a TopologyProvider is configured for the deployment. For local demo usage, a mock provider can be enabled without a real fabric connection. For EdgeConnect live data, the deployment must be configured with the correct Orchestrator endpoint and credentials. If the provider is not configured, the live tools are intentionally absent — this does not mean the core MCP server is unhealthy. Contact your deployment owner to confirm whether live-data support is enabled for your deployment.
   </Accordion>
 
 </AccordionGroup>

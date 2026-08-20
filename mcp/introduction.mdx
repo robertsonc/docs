@@ -1,7 +1,7 @@
 ---
-title: "Topology Dojo MCP: AI Agent Diagram Authoring"
+title: "Topology Dojo MCP: AI Agent Network Diagram Authoring"
 sidebarTitle: "Introduction"
-description: "Topology Dojo's MCP server exposes 55 tools so AI agents can create, edit, validate, and render network topology diagrams using the same API the GUI uses."
+description: "Topology Dojo's MCP server exposes 57 tools so AI agents can create, edit, validate, and render network topology diagrams programmatically."
 ---
 
 Topology Dojo ships a Model Context Protocol (MCP) server that gives AI agents the same authoring capability as the browser editor. Every diagram field the GUI can express is reachable through MCP tools. You can run the MCP server locally over stdio or connect to the hosted endpoint at `/mcp`.
@@ -20,8 +20,8 @@ Topology Dojo ships a Model Context Protocol (MCP) server that gives AI agents t
 
 | Mode | Transport | Auth | Persistence | Share links |
 |------|-----------|------|-------------|-------------|
-| Local stdio | stdio | None | Process memory | Not available |
-| Hosted /mcp | Streamable HTTP | OAuth 2.1 (GitHub) | Server Durable Objects | Available |
+| Local stdio | stdio | None | Process memory (lost on exit) | Not available |
+| Hosted /mcp | Streamable HTTP | OAuth 2.1 (GitHub) | Server-side (persists across sessions) | Available |
 
 ## The Golden Rule
 
@@ -50,6 +50,6 @@ Rate-limited calls return an error with: `rate limited (<bucket>: <n> per <windo
     Build, validate, render, and share topology documents as an agent.
   </Card>
   <Card title="Tool Reference" href="/mcp/tool-reference">
-    Full listing of all 55 MCP tools with purpose and usage notes.
+    Full listing of all 57 MCP tools with purpose and usage notes.
   </Card>
 </CardGroup>
